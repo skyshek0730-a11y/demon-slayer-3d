@@ -1,0 +1,3373 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>鬼滅：炎水之刃 3D</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23101417'/%3E%3Crect x='4' y='4' width='28' height='28' fill='%231ea87a'/%3E%3Crect x='32' y='32' width='28' height='28' fill='%231ea87a'/%3E%3Cpath d='M16 48 L48 16' stroke='%23ff9a2e' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#0a0d1a" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="炎水之刃 3D" />
+<meta name="description" content="鬼滅之刃風 3D 動作手遊 — 水之呼吸 × 火之神神樂，支援手機瀏覽器即開即玩與離線安裝。" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+<style id="pwa-utils">
+  /* Minimal self-contained reset & layout utilities (replaces external Tailwind CDN for 100% offline PWA) */
+  button { font: inherit; color: inherit; background: transparent; border: 0; padding: 0; cursor: pointer; }
+  h1, h2, p { margin: 0; }
+  svg { display: block; }
+
+  .fixed { position: fixed; }
+  .absolute { position: absolute; }
+  .relative { position: relative; }
+  .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+  .inset-x-0 { left: 0; right: 0; }
+  .inset-y-0 { top: 0; bottom: 0; }
+  .top-0 { top: 0; }
+  .-top-2 { top: -0.5rem; }
+  .top-14 { top: 3.5rem; }
+  .top-28 { top: 7rem; }
+  .top-\[28\%\] { top: 28%; }
+  .left-0 { left: 0; }
+  .left-1\/2 { left: 50%; }
+  .right-2 { right: 0.5rem; }
+  .right-5 { right: 1.25rem; }
+  .right-\[104px\] { right: 104px; }
+  .right-\[112px\] { right: 112px; }
+  .right-\[176px\] { right: 176px; }
+  .right-\[182px\] { right: 182px; }
+  .bottom-2 { bottom: 0.5rem; }
+  .bottom-8 { bottom: 2rem; }
+  .bottom-\[84px\] { bottom: 84px; }
+  .bottom-\[92px\] { bottom: 92px; }
+  .bottom-\[114px\] { bottom: 114px; }
+  .-translate-x-1\/2 { transform: translateX(-50%); }
+
+  .z-20 { z-index: 20; }
+  .z-30 { z-index: 30; }
+  .z-40 { z-index: 40; }
+  .z-50 { z-index: 50; }
+
+  .hidden { display: none !important; }
+  .flex { display: flex; }
+  .inline-flex { display: inline-flex; }
+  .flex-col { flex-direction: column; }
+  .flex-1 { flex: 1 1 0%; }
+  .shrink-0 { flex-shrink: 0; }
+  .items-start { align-items: flex-start; }
+  .items-center { align-items: center; }
+  .items-end { align-items: flex-end; }
+  .justify-between { justify-content: space-between; }
+  .justify-center { justify-content: center; }
+  .gap-1\.5 { gap: 0.375rem; }
+  .gap-2 { gap: 0.5rem; }
+  .gap-2\.5 { gap: 0.625rem; }
+  .gap-3 { gap: 0.75rem; }
+  .gap-4 { gap: 1rem; }
+  .gap-5 { gap: 1.25rem; }
+
+  .space-y-1 > :not(:first-child) { margin-top: 0.25rem; }
+  .space-y-1\.5 > :not(:first-child) { margin-top: 0.375rem; }
+  .space-y-2\.5 > :not(:first-child) { margin-top: 0.625rem; }
+  .space-y-3 > :not(:first-child) { margin-top: 0.75rem; }
+  .space-y-4 > :not(:first-child) { margin-top: 1rem; }
+
+  .w-4 { width: 1rem; } .h-4 { height: 1rem; }
+  .w-5 { width: 1.25rem; } .h-5 { height: 1.25rem; }
+  .w-6 { width: 1.5rem; } .h-6 { height: 1.5rem; }
+  .w-9 { width: 2.25rem; } .h-9 { height: 2.25rem; }
+  .w-10 { width: 2.5rem; } .h-10 { height: 2.5rem; }
+  .w-12 { width: 3rem; } .h-12 { height: 3rem; }
+  .w-14 { width: 3.5rem; } .h-14 { height: 3.5rem; }
+  .w-16 { width: 4rem; } .h-16 { height: 4rem; }
+  .w-20 { width: 5rem; } .h-20 { height: 5rem; }
+  .w-24 { width: 6rem; } .h-24 { height: 6rem; }
+  .w-28 { width: 7rem; } .h-28 { height: 7rem; }
+  .w-36 { width: 9rem; } .h-36 { height: 9rem; }
+  .w-64 { width: 16rem; }
+  .w-72 { width: 18rem; }
+  .w-\[72px\] { width: 72px; } .h-\[72px\] { height: 72px; }
+  .w-\[250px\] { width: 250px; } .h-\[210px\] { height: 210px; }
+  .w-\[min\(460px\,62vw\)\] { width: min(460px, 62vw); }
+  .w-full { width: 100%; }
+  .max-w-xs { max-width: 20rem; }
+  .max-w-sm { max-width: 24rem; }
+  .min-w-0 { min-width: 0; }
+  .h-1\.5 { height: 0.375rem; }
+  .h-2 { height: 0.5rem; }
+  .h-3\.5 { height: 0.875rem; }
+
+  .p-1 { padding: 0.25rem; }
+  .p-4 { padding: 1rem; }
+  .p-6 { padding: 1.5rem; }
+  .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+  .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+  .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+  .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+  .px-4 { padding-left: 1rem; padding-right: 1rem; }
+  .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+  .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+  .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+  .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+  .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+  .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+  .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+  .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+  .pt-1 { padding-top: 0.25rem; }
+  .pb-4 { padding-bottom: 1rem; }
+  .mt-0\.5 { margin-top: 0.125rem; }
+  .mt-1 { margin-top: 0.25rem; }
+  .mt-2 { margin-top: 0.5rem; }
+  .mt-auto { margin-top: auto; }
+  .mb-0\.5 { margin-bottom: 0.125rem; }
+  .mb-1 { margin-bottom: 0.25rem; }
+  .mb-1\.5 { margin-bottom: 0.375rem; }
+  .mb-auto { margin-bottom: auto; }
+
+  .rounded { border-radius: 0.25rem; }
+  .rounded-lg { border-radius: 0.5rem; }
+  .rounded-2xl { border-radius: 1rem; }
+  .rounded-full { border-radius: 9999px; }
+  .overflow-hidden { overflow: hidden; }
+  .whitespace-nowrap { white-space: nowrap; }
+  .pointer-events-none { pointer-events: none; }
+  .pointer-events-auto { pointer-events: auto; }
+  .touch-none { touch-action: none; }
+  .opacity-65 { opacity: 0.65; }
+
+  .border { border: 1px solid currentColor; }
+  .border-2 { border: 2px solid currentColor; }
+  .border-4 { border: 4px solid currentColor; }
+  .border-dashed { border-style: dashed; }
+  .border-white { border-color: #ffffff; }
+  .border-white\/15 { border-color: rgba(255,255,255,0.15); }
+  .border-white\/20 { border-color: rgba(255,255,255,0.20); }
+  .border-white\/25 { border-color: rgba(255,255,255,0.25); }
+  .border-white\/30 { border-color: rgba(255,255,255,0.30); }
+  .border-cyan-300 { border-color: #67e8f9; }
+  .border-cyan-300\/80 { border-color: rgba(103,232,249,0.8); }
+  .border-emerald-200\/40 { border-color: rgba(167,243,208,0.4); }
+  .border-emerald-300\/75 { border-color: rgba(110,231,183,0.75); }
+  .border-amber-200\/30 { border-color: rgba(253,230,138,0.30); }
+  .border-amber-200\/35 { border-color: rgba(253,230,138,0.35); }
+  .border-amber-200\/80 { border-color: rgba(253,230,138,0.80); }
+  .border-amber-200\/90 { border-color: rgba(253,230,138,0.90); }
+  .border-amber-300 { border-color: #fcd34d; }
+  .border-amber-300\/40 { border-color: rgba(252,211,77,0.40); }
+  .border-amber-300\/75 { border-color: rgba(252,211,77,0.75); }
+  .border-amber-400\/35 { border-color: rgba(251,191,36,0.35); }
+  .border-amber-400\/40 { border-color: rgba(251,191,36,0.40); }
+  .border-red-300\/60 { border-color: rgba(252,165,165,0.60); }
+  .border-red-400\/60 { border-color: rgba(248,113,113,0.60); }
+
+  .bg-black\/30 { background-color: rgba(0,0,0,0.30); }
+  .bg-black\/50 { background-color: rgba(0,0,0,0.50); }
+  .bg-black\/65 { background-color: rgba(0,0,0,0.65); }
+  .bg-black\/70 { background-color: rgba(0,0,0,0.70); }
+  .bg-black\/75 { background-color: rgba(0,0,0,0.75); }
+  .bg-black\/80 { background-color: rgba(0,0,0,0.80); }
+  .bg-white\/10 { background-color: rgba(255,255,255,0.10); }
+  .bg-slate-950 { background-color: #020617; }
+  .bg-sky-950\/90 { background-color: rgba(8,47,73,0.90); }
+  .bg-red-950\/70 { background-color: rgba(69,10,10,0.70); }
+  .bg-red-700 { background-color: #b91c1c; }
+  .bg-red-600 { background-color: #dc2626; }
+  .bg-emerald-600 { background-color: #059669; }
+  .bg-amber-200 { background-color: #fde68a; }
+  .bg-amber-300 { background-color: #fcd34d; }
+  .bg-amber-400 { background-color: #fbbf24; }
+
+  .bg-gradient-to-r { background-image: linear-gradient(to right, var(--g-from, transparent), var(--g-via, var(--g-to, transparent)), var(--g-to, transparent)); }
+  .bg-gradient-to-br { background-image: linear-gradient(to bottom right, var(--g-from, transparent), var(--g-to, transparent)); }
+  .from-emerald-500 { --g-from: #10b981; }
+  .via-emerald-400 { --g-via: #34d399; }
+  .to-lime-300 { --g-to: #bef264; }
+  .from-sky-500 { --g-from: #0ea5e9; }
+  .to-cyan-200 { --g-to: #a5f3fc; }
+  .from-red-600 { --g-from: #dc2626; }
+  .via-orange-400 { --g-via: #fb923c; }
+  .to-yellow-200 { --g-to: #fef08a; }
+  .from-red-800 { --g-from: #991b1b; }
+  .via-red-500 { --g-via: #ef4444; }
+  .to-orange-400 { --g-to: #fb923c; }
+  .from-amber-500 { --g-from: #f59e0b; }
+  .from-amber-500\/30 { --g-from: rgba(245,158,11,0.30); }
+  .to-red-900\/50 { --g-to: rgba(127,29,29,0.50); }
+  .from-amber-100\/90 { --g-from: rgba(254,243,199,0.90); }
+  .to-slate-400\/80 { --g-to: rgba(148,163,184,0.80); }
+
+  .text-xs { font-size: 0.75rem; line-height: 1rem; }
+  .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+  .text-base { font-size: 1rem; line-height: 1.5rem; }
+  .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+  .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+  .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+  .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+  .text-5xl { font-size: 3rem; line-height: 1; }
+  .text-center { text-align: center; }
+  .text-left { text-align: left; }
+  .text-right { text-align: right; }
+  .font-bold { font-weight: 700; }
+  .font-black { font-weight: 900; }
+  .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .font-serif { font-family: "Songti TC", "Noto Serif TC", "Yu Mincho", Georgia, serif; }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .leading-none { line-height: 1; }
+  .leading-tight { line-height: 1.25; }
+  .leading-relaxed { line-height: 1.625; }
+  .tracking-wider { letter-spacing: 0.05em; }
+  .tracking-widest { letter-spacing: 0.1em; }
+  .tracking-\[0\.22em\] { letter-spacing: 0.22em; }
+  .tracking-\[0\.25em\] { letter-spacing: 0.25em; }
+  .tracking-\[0\.28em\] { letter-spacing: 0.28em; }
+  .tracking-\[0\.3em\] { letter-spacing: 0.3em; }
+
+  .text-white { color: #ffffff; }
+  .text-white\/55 { color: rgba(255,255,255,0.55); }
+  .text-white\/70 { color: rgba(255,255,255,0.70); }
+  .text-white\/90 { color: rgba(255,255,255,0.90); }
+  .text-white\/95 { color: rgba(255,255,255,0.95); }
+  .text-slate-300 { color: #cbd5e1; }
+  .text-slate-950 { color: #020617; }
+  .text-amber-50 { color: #fffbeb; }
+  .text-amber-50\/75 { color: rgba(255,251,235,0.75); }
+  .text-amber-100 { color: #fef3c7; }
+  .text-amber-100\/80 { color: rgba(254,243,199,0.80); }
+  .text-amber-100\/90 { color: rgba(254,243,199,0.90); }
+  .text-amber-200 { color: #fde68a; }
+  .text-amber-200\/90 { color: rgba(253,230,138,0.90); }
+  .text-amber-300 { color: #fcd34d; }
+  .text-amber-300\/90 { color: rgba(252,211,77,0.90); }
+  .text-cyan-200 { color: #a5f3fc; }
+  .text-cyan-300 { color: #67e8f9; }
+  .text-emerald-200 { color: #a7f3d0; }
+  .text-emerald-300 { color: #6ee7b7; }
+  .text-red-100 { color: #fee2e2; }
+  .text-red-400 { color: #f87171; }
+
+  .shadow { box-shadow: 0 2px 6px rgba(0,0,0,0.35); }
+  .shadow-lg { box-shadow: 0 10px 25px rgba(0,0,0,0.45); }
+  .shadow-2xl { box-shadow: 0 18px 42px rgba(0,0,0,0.6); }
+  .shadow-inner { box-shadow: inset 0 2px 8px rgba(0,0,0,0.5); }
+  .drop-shadow { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.7)); }
+  .backdrop-blur-\[3px\] { backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  .backdrop-blur-sm { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+  .transition { transition: all 0.15s ease; }
+  .transition-all { transition: all 0.15s ease; }
+  .duration-300 { transition-duration: 0.3s; }
+  .hover\:bg-white\/15:hover { background-color: rgba(255,255,255,0.15); }
+  .hover\:bg-white\/20:hover { background-color: rgba(255,255,255,0.20); }
+  .hover\:bg-emerald-500:hover { background-color: #10b981; }
+  .hover\:text-white:hover { color: #ffffff; }
+  .active\:scale-95:active { transform: scale(0.95); }
+
+  /* Fix non-via 2-stop gradient helper for sky & amber bars */
+  .from-sky-500.to-cyan-200 { background-image: linear-gradient(to right, #0ea5e9, #a5f3fc); }
+  .from-amber-500.to-yellow-200 { background-image: linear-gradient(to right, #f59e0b, #fef08a); }
+  .from-amber-100\/90.to-slate-400\/80 { background-image: linear-gradient(to bottom right, rgba(254,243,199,0.90), rgba(148,163,184,0.80)); }
+  .from-amber-500\/30.to-red-900\/50 { background-image: linear-gradient(to bottom right, rgba(245,158,11,0.30), rgba(127,29,29,0.50)); }
+
+  @media (min-width: 640px) {
+    .sm\:inline { display: inline; }
+    .sm\:mt-4 { margin-top: 1rem; }
+    .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .sm\:text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+  }
+
+  /* Soft portrait hint toast (dismissible, non-blocking) */
+  #rotate-hint {
+    display: none;
+    position: fixed;
+    top: max(56px, env(safe-area-inset-top));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 45;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #fef3c7;
+    background: rgba(15, 20, 36, 0.82);
+    border: 1px solid rgba(252, 211, 77, 0.45);
+    backdrop-filter: blur(6px);
+    white-space: nowrap;
+  }
+  @media (max-width: 600px) and (orientation: portrait) {
+    #rotate-hint { display: flex; align-items: center; gap: 6px; }
+  }
+</style>
+<style>
+  :root {
+    --ink: #0a0b12;
+    --paper: #f6efe2;
+    --vermilion: #e03c28;
+    --water: #29d3ff;
+    --water-deep: #0b6fa4;
+    --flame: #ff7a18;
+    --flame-hot: #ffd84a;
+    --wisteria: #b794f6;
+    --gold: #f5c344;
+    --emerald: #26c485;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #080a16;
+    color: var(--paper);
+    font-family: "PingFang HK", "Noto Sans TC", "Hiragino Kaku Gothic ProN", "Microsoft JhengHei", system-ui, sans-serif;
+    touch-action: none;
+  }
+
+  #game-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    touch-action: none;
+  }
+
+  #fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    display: block;
+  }
+
+  /* Anime calligraphy title */
+  .brush-title {
+    font-family: "Songti TC", "Noto Serif TC", "Yu Mincho", "PMingLiU", Georgia, serif;
+    letter-spacing: 0.14em;
+    text-shadow:
+      0 3px 0 #1b0a0a,
+      0 6px 24px rgba(0, 0, 0, 0.85),
+      0 0 32px rgba(255, 110, 40, 0.45);
+  }
+
+  /* Ichimatsu checkered subtle accent stripe */
+  .ichimatsu-bar {
+    background-image:
+      linear-gradient(45deg, #101417 25%, transparent 25%),
+      linear-gradient(-45deg, #101417 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #101417 75%),
+      linear-gradient(-45deg, transparent 75%, #101417 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    background-color: #1f8a65;
+  }
+
+  .hud-glass {
+    background: linear-gradient(180deg, rgba(10, 14, 28, 0.78), rgba(8, 10, 20, 0.62));
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+  }
+
+  .bar-skew {
+    transform: skewX(-16deg);
+    transform-origin: center;
+  }
+
+  .bar-unskew {
+    transform: skewX(16deg);
+  }
+
+  /* Action buttons */
+  .action-btn {
+    position: absolute;
+    border-radius: 9999px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    background: radial-gradient(circle at 30% 25%, rgba(45, 58, 92, 0.85), rgba(10, 13, 26, 0.92));
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 1px 6px rgba(255, 255, 255, 0.25);
+    color: #fff;
+    cursor: pointer;
+    touch-action: none;
+    transition: transform 0.08s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+  }
+
+  .action-btn:active, .action-btn.pressed {
+    transform: scale(0.9);
+  }
+
+  .action-btn svg {
+    pointer-events: none;
+  }
+
+  .action-btn .cd-ring {
+    position: absolute;
+    inset: -2px;
+    border-radius: 9999px;
+    pointer-events: none;
+  }
+
+  .btn-slash-water {
+    border-color: rgba(88, 224, 255, 0.9);
+    background: radial-gradient(circle at 32% 28%, rgba(42, 198, 255, 0.55), rgba(8, 36, 68, 0.92));
+    box-shadow: 0 8px 24px rgba(10, 140, 220, 0.45), inset 0 2px 10px rgba(160, 240, 255, 0.45);
+  }
+
+  .btn-slash-flame {
+    border-color: rgba(255, 192, 74, 0.95);
+    background: radial-gradient(circle at 32% 28%, rgba(255, 122, 24, 0.72), rgba(74, 18, 8, 0.92));
+    box-shadow: 0 8px 24px rgba(255, 90, 20, 0.5), inset 0 2px 10px rgba(255, 224, 130, 0.5);
+  }
+
+  .btn-ult-ready {
+    animation: ultPulse 1.15s ease-in-out infinite;
+  }
+
+  @keyframes ultPulse {
+    0%, 100% { box-shadow: 0 0 14px rgba(255, 180, 40, 0.65), 0 0 28px rgba(255, 90, 20, 0.35), inset 0 2px 8px rgba(255,255,255,0.45); transform: scale(1); }
+    50% { box-shadow: 0 0 22px rgba(255, 220, 90, 0.95), 0 0 42px rgba(255, 100, 30, 0.65), inset 0 2px 12px rgba(255,255,255,0.65); transform: scale(1.06); }
+  }
+
+  @keyframes bannerIn {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(1.28) skewX(-10deg); letter-spacing: 0.42em; }
+    18% { opacity: 1; transform: translate(-50%, -50%) scale(1) skewX(-10deg); letter-spacing: 0.18em; }
+    78% { opacity: 1; transform: translate(-50%, -50%) scale(0.98) skewX(-10deg); letter-spacing: 0.2em; }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.92) skewX(-10deg); letter-spacing: 0.3em; }
+  }
+
+  .technique-banner {
+    animation: bannerIn 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    text-shadow: 0 2px 0 #000, 0 0 22px currentColor;
+  }
+
+  @keyframes comboPop {
+    0% { transform: scale(1.45) rotate(-4deg); }
+    100% { transform: scale(1) rotate(-2deg); }
+  }
+
+  .combo-pop {
+    animation: comboPop 0.18s cubic-bezier(0.2, 1.5, 0.4, 1);
+  }
+
+  @keyframes floatSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .float-soft {
+    animation: floatSoft 3.2s ease-in-out infinite;
+  }
+
+  /* Screen vignette flash on hit / parry / ultimate */
+  #flash-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.18s ease-out;
+  }
+
+  /* Safe-area padding helper */
+  .safe-hud {
+    padding: max(12px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  }
+
+  /* Responsive mobile tweaks */
+  @media (max-width: 640px) {
+    .hud-hero-wrap { width: 175px !important; }
+    .boss-bar-wrap { width: 88vw !important; top: 68px !important; }
+    .control-cluster { transform: scale(0.86); transform-origin: bottom right; }
+    .joystick-wrap { transform: scale(0.9); transform-origin: bottom left; }
+    .key-hint { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<canvas id="game-canvas"></canvas>
+<canvas id="fx-canvas"></canvas>
+<div id="flash-overlay"></div>
+<button id="rotate-hint" onclick="this.style.display='none'">↻ 橫屏遊玩體驗更佳 ×</button>
+
+
+<!-- Top In-Game HUD -->
+<div id="hud" class="fixed inset-0 pointer-events-none hidden flex-col justify-between safe-hud z-20">
+  <!-- Top row -->
+  <div class="flex items-start justify-between gap-2 w-full">
+    <!-- Hero status -->
+    <div class="hud-hero-wrap w-64 space-y-1.5">
+      <div class="flex items-center gap-2">
+        <div id="form-crest" class="w-10 h-10 rounded-full flex items-center justify-center font-black text-base border-2 border-cyan-300 bg-sky-950/90 text-cyan-200 shadow-lg shrink-0">
+          水
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between text-xs font-bold tracking-wider mb-0.5">
+            <span class="text-amber-50 drop-shadow">炭治郎</span>
+            <span id="wave-badge" class="text-amber-300 text-xs px-1.5 py-0.5 rounded bg-black/50 border border-amber-400/40">第 1 / 3 波</span>
+          </div>
+          <!-- HP Bar -->
+          <div class="relative h-3.5 bg-black/75 border border-white/30 bar-skew overflow-hidden">
+            <div id="hp-trail" class="absolute inset-y-0 left-0 bg-amber-300 transition-all duration-300" style="width:100%"></div>
+            <div id="hp-fill" class="absolute inset-y-0 left-0 bg-gradient-to-r from-emerald-500 via-emerald-400 to-lime-300" style="width:100%"></div>
+          </div>
+          <!-- Breathing Gauge -->
+          <div class="relative h-2 mt-1 bg-black/75 border border-white/25 bar-skew overflow-hidden">
+            <div id="breath-fill" class="absolute inset-y-0 left-0 bg-gradient-to-r from-sky-500 to-cyan-200" style="width:55%"></div>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center justify-between text-xs px-1">
+        <span id="form-label" class="font-bold tracking-widest text-cyan-200 drop-shadow">水之呼吸</span>
+        <span id="hp-text" class="font-mono text-white/90 tabular-nums">120 / 120</span>
+      </div>
+    </div>
+
+    <!-- Top Right Utilities -->
+    <div class="flex items-center gap-2 pointer-events-auto">
+      <div class="hud-glass px-2.5 py-1 rounded-lg text-right">
+        <div class="text-xs text-amber-300/90 font-bold leading-none">討鬼分數</div>
+        <div id="score-val" class="font-mono font-black text-sm tabular-nums text-white leading-tight">0</div>
+      </div>
+      <button id="btn-audio" title="音效開關" class="hud-glass w-9 h-9 rounded-full flex items-center justify-center text-white hover:bg-white/15 active:scale-95 transition">
+        <svg id="icon-sound-on" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <svg id="icon-sound-off" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+      </button>
+      <button id="btn-pause" title="暫停" class="hud-glass w-9 h-9 rounded-full flex items-center justify-center text-white hover:bg-white/15 active:scale-95 transition">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Boss HP bar -->
+  <div id="boss-hud" class="boss-bar-wrap fixed left-1/2 -translate-x-1/2 top-14 w-[min(460px,62vw)] hidden pointer-events-none">
+    <div class="flex items-end justify-between px-1 mb-1">
+      <div class="flex items-center gap-2">
+        <span class="px-1.5 py-0.5 text-xs font-black bg-red-700 text-amber-100 rounded border border-red-400/60 tracking-wider">上弦之鬼</span>
+        <span id="boss-name" class="brush-title font-black text-base text-red-100 tracking-widest">赤鬼大將・弦月</span>
+      </div>
+      <span id="boss-phase" class="text-xs font-bold text-amber-300 tracking-wider"></span>
+    </div>
+    <div class="relative h-3.5 bg-black/80 border border-red-300/60 bar-skew overflow-hidden shadow-lg">
+      <div id="boss-hp-trail" class="absolute inset-y-0 left-0 bg-amber-200 transition-all duration-300" style="width:100%"></div>
+      <div id="boss-hp-fill" class="absolute inset-y-0 left-0 bg-gradient-to-r from-red-800 via-red-500 to-orange-400" style="width:100%"></div>
+    </div>
+    <div class="relative h-1.5 mt-1 bg-black/70 border border-amber-400/35 bar-skew overflow-hidden">
+      <div id="boss-stagger-fill" class="absolute inset-y-0 left-0 bg-gradient-to-r from-amber-500 to-yellow-200" style="width:0%"></div>
+    </div>
+  </div>
+
+  <!-- Combo display -->
+  <div id="combo-wrap" class="fixed right-5 top-28 text-right hidden pointer-events-none">
+    <div id="combo-num" class="brush-title text-5xl font-black text-amber-300 leading-none">0</div>
+    <div class="text-xs font-black tracking-[0.28em] text-white/95 drop-shadow mt-0.5">連擊</div>
+    <div id="combo-rank" class="text-xs font-bold text-cyan-300 tracking-widest mt-0.5"></div>
+  </div>
+
+  <!-- Technique Banner anchor -->
+  <div id="banner-anchor" class="fixed inset-0 pointer-events-none overflow-hidden"></div>
+
+  <!-- Bottom Controls -->
+  <div class="flex items-end justify-between w-full mt-auto">
+    <!-- Left Virtual Joystick -->
+    <div id="joystick-zone" class="joystick-wrap relative w-36 h-36 pointer-events-auto touch-none flex items-center justify-center">
+      <div id="joy-base" class="w-28 h-28 rounded-full border-2 border-white/25 bg-black/30 backdrop-blur-[3px] flex items-center justify-center shadow-inner">
+        <div class="w-20 h-20 rounded-full border border-dashed border-white/15"></div>
+      </div>
+      <div id="joy-knob" class="absolute w-12 h-12 rounded-full bg-gradient-to-br from-amber-100/90 to-slate-400/80 border-2 border-white shadow-lg pointer-events-none" style="transform:translate(0,0)"></div>
+      <span class="key-hint absolute -top-2 left-1/2 -translate-x-1/2 text-xs text-white/55 font-mono tracking-wider whitespace-nowrap">WASD 移動</span>
+    </div>
+
+    <!-- Right Action Arc -->
+    <div class="control-cluster relative w-[250px] h-[210px] pointer-events-auto touch-none">
+      <!-- Primary Slash -->
+      <button id="btn-slash" class="action-btn btn-slash-water right-2 bottom-2 w-24 h-24">
+        <svg class="w-10 h-10 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6"/><path d="M16 16l4 4"/><path d="M19 21l2-2"/>
+        </svg>
+        <span class="text-xs font-black tracking-widest">斬擊</span>
+        <span class="key-hint text-xs opacity-65 font-mono leading-none mt-0.5">J</span>
+      </button>
+
+      <!-- Dash / Dodge -->
+      <button id="btn-dash" class="action-btn right-[112px] bottom-2 w-16 h-16">
+        <div class="cd-ring" id="cd-dash"></div>
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 5l7 7-7 7"/><path d="M5 5l7 7-7 7"/>
+        </svg>
+        <span class="text-xs font-bold leading-none mt-0.5">閃避</span>
+      </button>
+
+      <!-- Parry / Block -->
+      <button id="btn-parry" class="action-btn right-[182px] bottom-8 w-15 h-15" style="width:60px;height:60px;">
+        <div class="cd-ring" id="cd-parry"></div>
+        <svg class="w-6 h-6 text-amber-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <span class="text-xs font-bold leading-none mt-0.5">招架</span>
+      </button>
+
+      <!-- Skill 1 (Breathing Art) -->
+      <button id="btn-skill" class="action-btn right-[104px] bottom-[84px] w-16 h-16 border-cyan-300/80">
+        <div class="cd-ring" id="cd-skill"></div>
+        <span id="skill-kanji" class="font-serif font-black text-lg leading-none text-cyan-200">渦</span>
+        <span id="skill-label" class="text-xs font-bold leading-none mt-0.5">水車</span>
+      </button>
+
+      <!-- Ultimate Burst -->
+      <button id="btn-ult" class="action-btn right-2 bottom-[114px] w-[72px] h-[72px] border-amber-300/75">
+        <div class="cd-ring" id="cd-ult"></div>
+        <span id="ult-kanji" class="font-serif font-black text-xl leading-none text-amber-200">奧</span>
+        <span id="ult-label" class="text-xs font-bold leading-none mt-0.5">奧義</span>
+      </button>
+
+      <!-- Breathing Form Toggle -->
+      <button id="btn-switch" class="action-btn right-[176px] bottom-[92px] w-14 h-14 border-emerald-300/75" style="width:56px;height:56px;">
+        <svg class="w-5 h-5 text-emerald-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+        </svg>
+        <span class="text-xs font-bold leading-none mt-0.5">轉型</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Title Overlay (floating cleanly over live animated 3D shrine arena) -->
+<div id="title-screen" class="fixed inset-0 z-30 flex flex-col items-center justify-between safe-hud pointer-events-auto" style="background: radial-gradient(circle at 50% 42%, transparent 25%, rgba(6, 8, 20, 0.72) 100%);">
+  <div class="w-full flex items-center justify-between">
+    <div class="flex items-center gap-2">
+      <div class="ichimatsu-bar w-6 h-6 rounded border border-emerald-200/40 shadow"></div>
+      <span class="text-xs font-bold tracking-[0.22em] text-amber-100/90 drop-shadow">全集中・滅鬼之刃 3D</span>
+    </div>
+    <button id="title-audio-btn" class="hud-glass px-3 py-1.5 rounded-full text-xs font-bold text-amber-100 flex items-center gap-1.5 hover:bg-white/15">
+      <span id="title-audio-label">音效：開</span>
+    </button>
+  </div>
+
+  <div class="text-center float-soft px-4 mt-2 sm:mt-4 mb-auto">
+    <div class="inline-flex items-center gap-2 mb-1.5 px-3 py-1 rounded-full bg-red-950/70 border border-amber-300/40 text-xs font-bold tracking-[0.25em] text-amber-200">
+      <span>水之呼吸</span>
+      <span class="text-red-400">×</span>
+      <span>火之神神樂</span>
+    </div>
+    <h1 class="brush-title text-4xl sm:text-5xl font-black text-amber-50 leading-tight">
+      鬼滅：炎水之刃
+    </h1>
+    <p class="mt-1 text-xs sm:text-sm text-amber-100/80 tracking-[0.22em] drop-shadow">
+      藤襲山月夜・3D 動作手遊
+    </p>
+  </div>
+
+  <div class="flex flex-col items-center gap-3 pb-4 w-full max-w-xs">
+    <!-- Difficulty Toggle -->
+    <div class="flex items-center gap-2 p-1 rounded-full hud-glass">
+      <button id="diff-normal" class="px-4 py-1.5 rounded-full text-xs font-black tracking-widest bg-amber-400 text-slate-950 transition">隊士（普通）</button>
+      <button id="diff-hashira" class="px-4 py-1.5 rounded-full text-xs font-black tracking-widest text-amber-100/80 hover:text-white transition">柱級（困難）</button>
+    </div>
+
+    <!-- Start Button -->
+    <button id="start-btn" class="w-full py-3.5 rounded-full font-black text-lg tracking-[0.28em] text-white border-2 border-amber-200/90 shadow-2xl active:scale-95 transition relative overflow-hidden" style="background: linear-gradient(135deg, #c92a2a 0%, #e8590c 52%, #f08c00 100%); box-shadow: 0 10px 30px rgba(232, 89, 12, 0.55), inset 0 2px 6px rgba(255,255,255,0.4);">
+      開始討鬼
+    </button>
+
+    <div class="text-xs text-center text-amber-50/75 tracking-wider leading-relaxed drop-shadow">
+      手機：左下搖桿移動・右側按鍵連斬／閃避／招架<br/>
+      <span class="hidden sm:inline">電腦：WASD 移動・J 斬擊・K 閃避・L 招架・Q 切換・U 技能・I 奧義</span>
+    </div>
+  </div>
+</div>
+
+<!-- Pause Overlay -->
+<div id="pause-screen" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/65 backdrop-blur-sm">
+  <div class="hud-glass rounded-2xl p-6 w-72 text-center space-y-4 border border-amber-200/30">
+    <h2 class="brush-title text-2xl font-black text-amber-100">暫停討伐</h2>
+    <div class="space-y-2.5">
+      <button id="btn-resume" class="w-full py-2.5 rounded-full font-black tracking-widest bg-emerald-600 hover:bg-emerald-500 text-white transition">繼續戰鬥</button>
+      <button id="btn-restart-pause" class="w-full py-2.5 rounded-full font-bold tracking-widest bg-white/10 hover:bg-white/20 text-amber-100 border border-white/20 transition">重新開始</button>
+      <button id="btn-to-title" class="w-full py-2 rounded-full text-xs font-bold tracking-widest text-white/70 hover:text-white transition">返回標題</button>
+    </div>
+  </div>
+</div>
+
+<!-- Result Overlay (Victory / Defeat) -->
+<div id="result-screen" class="fixed inset-0 z-40 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+  <div class="hud-glass rounded-2xl p-6 w-full max-w-sm text-center space-y-4 border border-amber-200/35 relative overflow-hidden">
+    <div class="ichimatsu-bar h-2 absolute top-0 inset-x-0"></div>
+    <div>
+      <div id="result-sub" class="text-xs font-bold tracking-[0.3em] text-amber-300 mt-1">惡鬼討伐成功</div>
+      <h2 id="result-title" class="brush-title text-4xl font-black text-amber-50 mt-1">勝利</h2>
+    </div>
+    <div class="flex items-center justify-center gap-4 py-2">
+      <div class="w-20 h-20 rounded-full border-4 border-amber-300 bg-gradient-to-br from-amber-500/30 to-red-900/50 flex flex-col items-center justify-center shadow-lg">
+        <span class="text-xs text-amber-200/90 leading-none">評級</span>
+        <span id="result-rank" class="brush-title text-4xl font-black text-amber-200 leading-none mt-0.5">S</span>
+      </div>
+      <div class="text-left space-y-1 text-sm">
+        <div class="flex justify-between gap-5"><span class="text-white/70">討鬼分數</span><span id="res-score" class="font-mono font-bold text-amber-200">0</span></div>
+        <div class="flex justify-between gap-5"><span class="text-white/70">最大連擊</span><span id="res-combo" class="font-mono font-bold text-cyan-200">0</span></div>
+        <div class="flex justify-between gap-5"><span class="text-white/70">招架／極限閃避</span><span id="res-parry" class="font-mono font-bold text-emerald-300">0</span></div>
+        <div class="flex justify-between gap-5"><span class="text-white/70">討伐時間</span><span id="res-time" class="font-mono font-bold text-white">0:00</span></div>
+      </div>
+    </div>
+    <div class="flex gap-2.5 pt-1">
+      <button id="btn-retry" class="flex-1 py-3 rounded-full font-black tracking-widest text-white border border-amber-200/80 active:scale-95 transition" style="background: linear-gradient(135deg, #c92a2a, #e8590c);">再戰一場</button>
+      <button id="btn-result-title" class="px-5 py-3 rounded-full font-bold text-xs tracking-widest bg-white/10 hover:bg-white/20 text-amber-100 border border-white/20 transition">主頁</button>
+    </div>
+  </div>
+</div>
+
+<!-- WebGL Error Fallback -->
+<div id="webgl-err" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950 p-6 text-center">
+  <div class="max-w-sm space-y-3">
+    <h2 class="text-xl font-bold text-amber-300">瀏覽器未支援 WebGL 3D</h2>
+    <p class="text-sm text-slate-300">請使用支援硬體加速或 WebGL 的現代瀏覽器開啟此遊戲。</p>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* =========================================================================
+   * 1. MATH HELPERS (Column-major 4x4 matrices & 3D vectors)
+   * ========================================================================= */
+  const DEG = Math.PI / 180;
+  const clamp = (v, lo, hi) => (v < lo ? lo : v > hi ? hi : v);
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const damp = (a, b, lambda, dt) => lerp(a, b, 1 - Math.exp(-lambda * dt));
+  const angleDiff = (a, b) => {
+    let d = (b - a) % (Math.PI * 2);
+    if (d > Math.PI) d -= Math.PI * 2;
+    if (d < -Math.PI) d += Math.PI * 2;
+    return d;
+  };
+  const rand = (lo, hi) => lo + Math.random() * (hi - lo);
+
+  const M4 = {
+    create() {
+      const m = new Float32Array(16);
+      m[0] = m[5] = m[10] = m[15] = 1;
+      return m;
+    },
+    identity(o) {
+      o.fill(0);
+      o[0] = o[5] = o[10] = o[15] = 1;
+      return o;
+    },
+    copy(o, a) {
+      o.set(a);
+      return o;
+    },
+    perspective(o, fovy, aspect, near, far) {
+      const f = 1.0 / Math.tan(fovy * 0.5);
+      o.fill(0);
+      o[0] = f / aspect;
+      o[5] = f;
+      o[10] = (far + near) / (near - far);
+      o[11] = -1;
+      o[14] = (2 * far * near) / (near - far);
+      return o;
+    },
+    lookAt(o, eye, target, up) {
+      let zx = eye[0] - target[0], zy = eye[1] - target[1], zz = eye[2] - target[2];
+      let len = Math.hypot(zx, zy, zz) || 1;
+      zx /= len; zy /= len; zz /= len;
+      let xx = up[1] * zz - up[2] * zy;
+      let xy = up[2] * zx - up[0] * zz;
+      let xz = up[0] * zy - up[1] * zx;
+      len = Math.hypot(xx, xy, xz) || 1;
+      xx /= len; xy /= len; xz /= len;
+      const yx = zy * xz - zz * xy;
+      const yy = zz * xx - zx * xz;
+      const yz = zx * xy - zy * xx;
+      o[0] = xx; o[1] = yx; o[2] = zx; o[3] = 0;
+      o[4] = xy; o[5] = yy; o[6] = zy; o[7] = 0;
+      o[8] = xz; o[9] = yz; o[10] = zz; o[11] = 0;
+      o[12] = -(xx * eye[0] + xy * eye[1] + xz * eye[2]);
+      o[13] = -(yx * eye[0] + yy * eye[1] + yz * eye[2]);
+      o[14] = -(zx * eye[0] + zy * eye[1] + zz * eye[2]);
+      o[15] = 1;
+      return o;
+    },
+    mul(o, a, b) {
+      const a00=a[0],a01=a[1],a02=a[2],a03=a[3],a10=a[4],a11=a[5],a12=a[6],a13=a[7],
+            a20=a[8],a21=a[9],a22=a[10],a23=a[11],a30=a[12],a31=a[13],a32=a[14],a33=a[15];
+      let b0,b1,b2,b3;
+      b0=b[0];b1=b[1];b2=b[2];b3=b[3];
+      o[0]=b0*a00+b1*a10+b2*a20+b3*a30; o[1]=b0*a01+b1*a11+b2*a21+b3*a31; o[2]=b0*a02+b1*a12+b2*a22+b3*a32; o[3]=b0*a03+b1*a13+b2*a23+b3*a33;
+      b0=b[4];b1=b[5];b2=b[6];b3=b[7];
+      o[4]=b0*a00+b1*a10+b2*a20+b3*a30; o[5]=b0*a01+b1*a11+b2*a21+b3*a31; o[6]=b0*a02+b1*a12+b2*a22+b3*a32; o[7]=b0*a03+b1*a13+b2*a23+b3*a33;
+      b0=b[8];b1=b[9];b2=b[10];b3=b[11];
+      o[8]=b0*a00+b1*a10+b2*a20+b3*a30; o[9]=b0*a01+b1*a11+b2*a21+b3*a31; o[10]=b0*a02+b1*a12+b2*a22+b3*a32; o[11]=b0*a03+b1*a13+b2*a23+b3*a33;
+      b0=b[12];b1=b[13];b2=b[14];b3=b[15];
+      o[12]=b0*a00+b1*a10+b2*a20+b3*a30; o[13]=b0*a01+b1*a11+b2*a21+b3*a31; o[14]=b0*a02+b1*a12+b2*a22+b3*a32; o[15]=b0*a03+b1*a13+b2*a23+b3*a33;
+      return o;
+    },
+    composeTRS(o, px, py, pz, rx, ry, rz, sx, sy, sz) {
+      // Y * X * Z intrinsic Euler order
+      const cx = Math.cos(rx), sxr = Math.sin(rx);
+      const cy = Math.cos(ry), syr = Math.sin(ry);
+      const cz = Math.cos(rz), szr = Math.sin(rz);
+      const r00 = cy * cz + syr * sxr * szr;
+      const r01 = cz * syr * sxr - cy * szr;
+      const r02 = syr * cx;
+      const r10 = cx * szr;
+      const r11 = cx * cz;
+      const r12 = -sxr;
+      const r20 = cy * sxr * szr - syr * cz;
+      const r21 = syr * szr + cy * sxr * cz;
+      const r22 = cy * cx;
+      o[0] = r00 * sx; o[1] = r10 * sx; o[2] = r20 * sx; o[3] = 0;
+      o[4] = r01 * sy; o[5] = r11 * sy; o[6] = r21 * sy; o[7] = 0;
+      o[8] = r02 * sz; o[9] = r12 * sz; o[10] = r22 * sz; o[11] = 0;
+      o[12] = px; o[13] = py; o[14] = pz; o[15] = 1;
+      return o;
+    },
+    normalMat3(o3, m) {
+      const a00=m[0],a01=m[1],a02=m[2],
+            a10=m[4],a11=m[5],a12=m[6],
+            a20=m[8],a21=m[9],a22=m[10];
+      const b01 = a22*a11 - a12*a21;
+      const b11 = -a22*a10 + a12*a20;
+      const b21 = a21*a10 - a11*a20;
+      let det = a00*b01 + a01*b11 + a02*b21;
+      if (Math.abs(det) < 1e-8) {
+        o3[0]=1;o3[1]=0;o3[2]=0;o3[3]=0;o3[4]=1;o3[5]=0;o3[6]=0;o3[7]=0;o3[8]=1;
+        return o3;
+      }
+      det = 1 / det;
+      o3[0] = b01 * det;
+      o3[1] = b11 * det;
+      o3[2] = b21 * det;
+      o3[3] = (-a22*a01 + a02*a21) * det;
+      o3[4] = (a22*a00 - a02*a20) * det;
+      o3[5] = (-a21*a00 + a01*a20) * det;
+      o3[6] = (a12*a01 - a02*a11) * det;
+      o3[7] = (-a12*a00 + a02*a10) * det;
+      o3[8] = (a11*a00 - a01*a10) * det;
+      return o3;
+    },
+    projectToScreen(vp, x, y, z, w, h) {
+      const cx = vp[0]*x + vp[4]*y + vp[8]*z + vp[12];
+      const cy = vp[1]*x + vp[5]*y + vp[9]*z + vp[13];
+      const cw = vp[3]*x + vp[7]*y + vp[11]*z + vp[15];
+      if (cw <= 0.05) return null;
+      const nx = cx / cw, ny = cy / cw;
+      return {
+        x: (nx * 0.5 + 0.5) * w,
+        y: (1 - (ny * 0.5 + 0.5)) * h,
+        z: cw
+      };
+    }
+  };
+
+  /* =========================================================================
+   * 2. PROCEDURAL WEB AUDIO ENGINE (Katana, Water, Flame, Parry, Taiko)
+   * ========================================================================= */
+  const SoundFX = (() => {
+    let ctx = null;
+    let enabled = true;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
+    function ensure() {
+      if (!enabled) return null;
+      if (!ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        ctx = new AC();
+      }
+      if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+      return ctx;
+    }
+
+    function noiseBuffer(duration) {
+      const c = ensure();
+      if (!c) return null;
+      const len = Math.floor(c.sampleRate * duration);
+      const buf = c.createBuffer(1, len, c.sampleRate);
+      const d = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      return buf;
+    }
+
+    function slash(style, combo = 1) {
+      const c = ensure(); if (!c) return;
+      const now = c.currentTime;
+      const src = c.createBufferSource();
+      src.buffer = noiseBuffer(0.22);
+      const filter = c.createBiquadFilter();
+      filter.type = 'bandpass';
+      const base = style === 'water' ? 950 : 620;
+      filter.frequency.setValueAtTime(base * (1 + combo * 0.14), now);
+      filter.frequency.exponentialRampToValueAtTime(style === 'water' ? 2800 : 210, now + 0.18);
+      filter.Q.value = style === 'water' ? 2.4 : 1.1;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.001, now);
+      g.gain.linearRampToValueAtTime(0.24, now + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.21);
+      src.connect(filter).connect(g).connect(c.destination);
+      src.start(now); src.stop(now + 0.22);
+
+      // Steel ring shimmer
+      const osc = c.createOscillator();
+      osc.type = style === 'water' ? 'triangle' : 'sawtooth';
+      osc.frequency.setValueAtTime(style === 'water' ? 520 + combo * 65 : 220 + combo * 40, now);
+      osc.frequency.exponentialRampToValueAtTime(style === 'water' ? 1100 : 95, now + 0.14);
+      const og = c.createGain();
+      og.gain.setValueAtTime(0.06, now);
+      og.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(og).connect(c.destination);
+      osc.start(now); osc.stop(now + 0.15);
+    }
+
+    function hit(heavy = false, style = 'water') {
+      const c = ensure(); if (!c) return;
+      const now = c.currentTime;
+      const osc = c.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(heavy ? 180 : 140, now);
+      osc.frequency.exponentialRampToValueAtTime(38, now + (heavy ? 0.2 : 0.12));
+      const g = c.createGain();
+      g.gain.setValueAtTime(heavy ? 0.34 : 0.22, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + (heavy ? 0.22 : 0.13));
+      osc.connect(g).connect(c.destination);
+      osc.start(now); osc.stop(now + 0.24);
+
+      if (style === 'flame' && heavy) {
+        const s = c.createBufferSource();
+        s.buffer = noiseBuffer(0.28);
+        const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 650;
+        const ng = c.createGain();
+        ng.gain.setValueAtTime(0.2, now); ng.gain.exponentialRampToValueAtTime(0.001, now + 0.27);
+        s.connect(f).connect(ng).connect(c.destination);
+        s.start(now); s.stop(now + 0.28);
+      }
+    }
+
+    function parry() {
+      const c = ensure(); if (!c) return;
+      const now = c.currentTime;
+      [1320, 1980, 2640].forEach((freq, i) => {
+        const o = c.createOscillator();
+        o.type = i === 0 ? 'square' : 'triangle';
+        o.frequency.setValueAtTime(freq, now);
+        o.frequency.exponentialRampToValueAtTime(freq * 0.94, now + 0.45);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.11 / (i + 1), now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.48 - i * 0.08);
+        o.connect(g).connect(c.destination);
+        o.start(now); o.stop(now + 0.5);
+      });
+    }
+
+    function perfectDodge() {
+      const c = ensure(); if (!c) return;
+      const now = c.currentTime;
+      [880, 1318, 1760].forEach((freq, idx) => {
+        const o = c.createOscillator();
+        o.type = 'sine';
+        o.frequency.setValueAtTime(freq, now + idx * 0.045);
+        const g = c.createGain();
+        g.gain.setValueAtTime(0.12, now + idx * 0.045);
+        g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.045 + 0.35);
+        o.connect(g).connect(c.destination);
+        o.start(now + idx * 0.045); o.stop(now + idx * 0.045 + 0.36);
+      });
+    }
+
+    function switchForm(style) {
+      const c = ensure(); if (!c) return;
+      const now = c.currentTime;
+      const o = c.createOscillator();
+      o.type = style === 'water' ? 'sine' : 'sawtooth';
+      o.frequency.setValueAtTime(style === 'water' ? 330 : 220, now);
+      o.frequency.exponentialRampToValueAtTime(style === 'water' ? 990 : 520, now + 0.16);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.1, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+      o.connect(g).connect(c.destination);
+      o.start(now); o.stop(now + 0.23);
+    }
+
+    function taiko() {
+      const c = ensure(); if (!c) return;
+      const now = c.currentTime;
+      const o = c.createOscillator();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(118, now);
+      o.frequency.exponentialRampToValueAtTime(42, now + 0.38);
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.32, now);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.42);
+      o.connect(g).connect(c.destination);
+      o.start(now); o.stop(now + 0.44);
+    }
+
+    function ult(style) {
+      const c = ensure(); if (!c) return;
+      taiko();
+      const now = c.currentTime;
+      const s = c.createBufferSource();
+      s.buffer = noiseBuffer(0.9);
+      const f = c.createBiquadFilter();
+      f.type = 'bandpass';
+      f.frequency.setValueAtTime(style === 'water' ? 400 : 280, now);
+      f.frequency.exponentialRampToValueAtTime(style === 'water' ? 2400 : 1200, now + 0.35);
+      f.frequency.exponentialRampToValueAtTime(300, now + 0.85);
+      f.Q.value = 1.6;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0.01, now);
+      g.gain.linearRampToValueAtTime(0.28, now + 0.14);
+      g.gain.exponentialRampToValueAtTime(0.001, now + 0.88);
+      s.connect(f).connect(g).connect(c.destination);
+      s.start(now); s.stop(now + 0.9);
+    }
+
+    function startBGM() {
+      stopBGM();
+      if (!enabled) return;
+      // Japanese Hirajoshi-inspired battle pulse (low taiko + koto pluck)
+      const notes = [293.66, 329.63, 392.0, 440.0, 587.33, 440.0, 392.0, 329.63];
+      bgmTimer = setInterval(() => {
+        if (!enabled || !ctx || ctx.state !== 'running' || state.mode !== 'playing') return;
+        const now = ctx.currentTime;
+        const step = bgmStep++ % 8;
+        if (step === 0 || step === 4 || (state.bossActive && step === 6)) {
+          const o = ctx.createOscillator();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(step === 0 ? 96 : 78, now);
+          o.frequency.exponentialRampToValueAtTime(38, now + 0.22);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.085, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          o.connect(g).connect(ctx.destination);
+          o.start(now); o.stop(now + 0.26);
+        }
+        if (step % 2 === 0 || state.bossActive) {
+          const o = ctx.createOscillator();
+          o.type = 'triangle';
+          const freq = notes[(bgmStep + step) % notes.length] * (state.bossActive ? 1.0 : 0.75);
+          o.frequency.setValueAtTime(freq, now);
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(0.022, now);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+          o.connect(g).connect(ctx.destination);
+          o.start(now); o.stop(now + 0.3);
+        }
+      }, 240);
+    }
+
+    function stopBGM() {
+      if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; }
+    }
+
+    function toggle() {
+      enabled = !enabled;
+      if (enabled) ensure();
+      return enabled;
+    }
+
+    return { ensure, slash, hit, parry, perfectDodge, switchForm, taiko, ult, startBGM, stopBGM, toggle, isEnabled: () => enabled };
+  })();
+
+  /* =========================================================================
+   * 3. WEBGL INITIALIZATION & CEL-SHADED ANIME SHADERS
+   * ========================================================================= */
+  const canvas = document.getElementById('game-canvas');
+  const fxCanvas = document.getElementById('fx-canvas');
+  const fxCtx = fxCanvas.getContext('2d');
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: false, powerPreference: 'high-performance' });
+  if (!gl) {
+    document.getElementById('webgl-err').classList.remove('hidden');
+    document.getElementById('webgl-err').classList.add('flex');
+    throw new Error('WebGL unavailable');
+  }
+
+  function compileShader(type, src) {
+    const sh = gl.createShader(type);
+    gl.shaderSource(sh, src);
+    gl.compileShader(sh);
+    if (!gl.getShaderParameter(sh, gl.COMPILE_STATUS)) {
+      console.error('Shader error:', gl.getShaderInfoLog(sh));
+      throw new Error(gl.getShaderInfoLog(sh));
+    }
+    return sh;
+  }
+
+  function createProgram(vs, fs) {
+    const p = gl.createProgram();
+    gl.attachShader(p, compileShader(gl.VERTEX_SHADER, vs));
+    gl.attachShader(p, compileShader(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p, gl.LINK_STATUS)) {
+      console.error('Link error:', gl.getProgramInfoLog(p));
+      throw new Error(gl.getProgramInfoLog(p));
+    }
+    return p;
+  }
+
+  // Main Toon / Cel Shader with Rim Highlight, Point Warm Lanterns, Fog & Optional Texture
+  const toonVS = `
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    attribute vec2 aUV;
+    uniform mat4 uMVP;
+    uniform mat4 uModel;
+    uniform mat3 uNormalMat;
+    varying vec3 vWorldPos;
+    varying vec3 vNormal;
+    varying vec2 vUV;
+    void main() {
+      vec4 wp = uModel * vec4(aPos, 1.0);
+      vWorldPos = wp.xyz;
+      vNormal = normalize(uNormalMat * aNorm);
+      vUV = aUV;
+      gl_Position = uMVP * vec4(aPos, 1.0);
+    }
+  `;
+
+  const toonFS = `
+    precision mediump float;
+    varying vec3 vWorldPos;
+    varying vec3 vNormal;
+    varying vec2 vUV;
+    uniform vec3 uColor;
+    uniform vec3 uEmissive;
+    uniform float uUseTex;
+    uniform sampler2D uTex;
+    uniform vec2 uUVScroll;
+    uniform vec2 uUVScale;
+    uniform vec3 uLightDir;
+    uniform vec3 uEyePos;
+    uniform vec3 uRimColor;
+    uniform float uRimStrength;
+    uniform float uAlpha;
+    uniform float uUnlit;
+    uniform vec3 uFogColor;
+    uniform float uFogDensity;
+    uniform vec3 uPointPos[2];
+    uniform vec3 uPointColor;
+    uniform float uFlash;
+
+    void main() {
+      vec3 base = uColor;
+      float texA = 1.0;
+      if (uUseTex > 0.5) {
+        vec4 t = texture2D(uTex, vUV * uUVScale + uUVScroll);
+        base *= t.rgb;
+        texA = t.a;
+      }
+      if (uAlpha * texA < 0.02) discard;
+
+      vec3 col;
+      if (uUnlit > 0.5) {
+        col = base + uEmissive;
+      } else {
+        vec3 N = normalize(vNormal);
+        vec3 V = normalize(uEyePos - vWorldPos);
+        vec3 L = normalize(uLightDir);
+        float ndl = dot(N, L) * 0.5 + 0.5;
+        // Stepped 3-band anime cel shading ramp
+        float toon = ndl > 0.72 ? 1.08 : (ndl > 0.40 ? 0.74 : 0.44);
+        // Cool indigo shadow tint + warm moonlight key
+        vec3 keyCol = mix(vec3(0.44, 0.50, 0.76), vec3(1.06, 1.04, 1.0), smoothstep(0.35, 0.78, ndl));
+        vec3 lit = base * keyCol * toon;
+
+        // Warm shrine lantern fill lights
+        for (int i = 0; i < 2; i++) {
+          vec3 pl = uPointPos[i] - vWorldPos;
+          float d = length(pl);
+          float att = 1.0 / (1.0 + 0.026 * d * d);
+          float pd = max(dot(N, pl / max(d, 0.001)), 0.0);
+          lit += base * uPointColor * pd * att * 0.9;
+        }
+
+        // Anime rim highlight
+        float rim = pow(1.0 - max(dot(N, V), 0.0), 2.8);
+        lit += uRimColor * rim * uRimStrength;
+        col = lit + uEmissive;
+      }
+
+      // Hit white flash
+      col = mix(col, vec3(1.0, 0.98, 0.95), uFlash);
+
+      // Exponential night mist fog
+      float dist = length(uEyePos - vWorldPos);
+      float fog = clamp(1.0 - exp(-pow(dist * uFogDensity, 1.45)), 0.0, 0.92);
+      col = mix(col, uFogColor, fog);
+
+      gl_FragColor = vec4(col, uAlpha * texA);
+    }
+  `;
+
+  // Inverted-hull ink outline shader
+  const outlineVS = `
+    attribute vec3 aPos;
+    attribute vec3 aNorm;
+    uniform mat4 uMVP;
+    uniform float uOutlineWidth;
+    void main() {
+      vec3 p = aPos + normalize(aNorm) * uOutlineWidth;
+      gl_Position = uMVP * vec4(p, 1.0);
+    }
+  `;
+  const outlineFS = `
+    precision mediump float;
+    uniform vec3 uOutlineColor;
+    void main() {
+      gl_FragColor = vec4(uOutlineColor, 1.0);
+    }
+  `;
+
+  const toonProg = createProgram(toonVS, toonFS);
+  const toonLoc = {
+    aPos: gl.getAttribLocation(toonProg, 'aPos'),
+    aNorm: gl.getAttribLocation(toonProg, 'aNorm'),
+    aUV: gl.getAttribLocation(toonProg, 'aUV'),
+    uMVP: gl.getUniformLocation(toonProg, 'uMVP'),
+    uModel: gl.getUniformLocation(toonProg, 'uModel'),
+    uNormalMat: gl.getUniformLocation(toonProg, 'uNormalMat'),
+    uColor: gl.getUniformLocation(toonProg, 'uColor'),
+    uEmissive: gl.getUniformLocation(toonProg, 'uEmissive'),
+    uUseTex: gl.getUniformLocation(toonProg, 'uUseTex'),
+    uTex: gl.getUniformLocation(toonProg, 'uTex'),
+    uUVScroll: gl.getUniformLocation(toonProg, 'uUVScroll'),
+    uUVScale: gl.getUniformLocation(toonProg, 'uUVScale'),
+    uLightDir: gl.getUniformLocation(toonProg, 'uLightDir'),
+    uEyePos: gl.getUniformLocation(toonProg, 'uEyePos'),
+    uRimColor: gl.getUniformLocation(toonProg, 'uRimColor'),
+    uRimStrength: gl.getUniformLocation(toonProg, 'uRimStrength'),
+    uAlpha: gl.getUniformLocation(toonProg, 'uAlpha'),
+    uUnlit: gl.getUniformLocation(toonProg, 'uUnlit'),
+    uFogColor: gl.getUniformLocation(toonProg, 'uFogColor'),
+    uFogDensity: gl.getUniformLocation(toonProg, 'uFogDensity'),
+    uPointPos0: gl.getUniformLocation(toonProg, 'uPointPos[0]'),
+    uPointPos1: gl.getUniformLocation(toonProg, 'uPointPos[1]'),
+    uPointColor: gl.getUniformLocation(toonProg, 'uPointColor'),
+    uFlash: gl.getUniformLocation(toonProg, 'uFlash')
+  };
+
+  const outProg = createProgram(outlineVS, outlineFS);
+  const outLoc = {
+    aPos: gl.getAttribLocation(outProg, 'aPos'),
+    aNorm: gl.getAttribLocation(outProg, 'aNorm'),
+    uMVP: gl.getUniformLocation(outProg, 'uMVP'),
+    uOutlineWidth: gl.getUniformLocation(outProg, 'uOutlineWidth'),
+    uOutlineColor: gl.getUniformLocation(outProg, 'uOutlineColor')
+  };
+
+  /* =========================================================================
+   * 4. PROCEDURAL CANVAS TEXTURES (Haori Checkers, Shrine Floor, Slashes, Sky)
+   * ========================================================================= */
+  function makeTexture(size, drawFn, repeat = true, alpha = false) {
+    const c = document.createElement('canvas');
+    c.width = size; c.height = size;
+    const ctx = c.getContext('2d');
+    drawFn(ctx, size);
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
+    gl.texImage2D(gl.TEXTURE_2D, 0, alpha ? gl.RGBA : gl.RGB, alpha ? gl.RGBA : gl.RGB, gl.UNSIGNED_BYTE, c);
+    const wrap = repeat ? gl.REPEAT : gl.CLAMP_TO_EDGE;
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrap);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, wrap);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    return tex;
+  }
+
+  // Iconic green & black checkered Ichimatsu haori texture
+  const texHaori = makeTexture(256, (ctx, s) => {
+    const n = 4, step = s / n;
+    for (let y = 0; y < n; y++) {
+      for (let x = 0; x < n; x++) {
+        ctx.fillStyle = (x + y) % 2 === 0 ? '#1ea87a' : '#101417';
+        ctx.fillRect(x * step, y * step, step, step);
+        if ((x + y) % 2 === 0) {
+          ctx.fillStyle = 'rgba(255,255,255,0.06)';
+          ctx.fillRect(x * step, y * step, step, 3);
+          ctx.fillStyle = 'rgba(0,0,0,0.12)';
+          ctx.fillRect(x * step, y * step + step - 4, step, 4);
+        }
+      }
+    }
+  }, true);
+
+  // Hanafuda earrings texture (rising sun over ivory card)
+  const texHanafuda = makeTexture(128, (ctx, s) => {
+    ctx.fillStyle = '#f8f2e4';
+    ctx.fillRect(0, 0, s, s);
+    ctx.strokeStyle = '#1c1816';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(4, 4, s - 8, s - 8);
+    // Rays
+    ctx.fillStyle = '#d92f26';
+    const cx = s / 2, cy = s * 0.42;
+    for (let i = 0; i < 8; i++) {
+      const a = (i / 8) * Math.PI * 2;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a - 0.14) * s * 0.46, cy + Math.sin(a - 0.14) * s * 0.46);
+      ctx.lineTo(cx + Math.cos(a + 0.14) * s * 0.46, cy + Math.sin(a + 0.14) * s * 0.46);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.arc(cx, cy, s * 0.18, 0, Math.PI * 2);
+    ctx.fill();
+    // Base mountain silhouette
+    ctx.fillStyle = '#1d1b1f';
+    ctx.fillRect(0, s * 0.72, s, s * 0.28);
+  }, false);
+
+  // Expressive anime face texture for protagonist
+  const texHeroFace = makeTexture(256, (ctx, s) => {
+    ctx.fillStyle = '#f5cfb0';
+    ctx.fillRect(0, 0, s, s);
+    // Subtle cheek blush/warmth
+    const g = ctx.createRadialGradient(s * 0.5, s * 0.55, 10, s * 0.5, s * 0.55, s * 0.45);
+    g.addColorStop(0, 'rgba(255,155,125,0.22)');
+    g.addColorStop(1, 'rgba(255,155,125,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, s, s);
+    // Forehead flame scar (left side)
+    ctx.fillStyle = '#8e2824';
+    ctx.beginPath();
+    ctx.moveTo(s * 0.22, s * 0.18);
+    ctx.lineTo(s * 0.34, s * 0.12);
+    ctx.lineTo(s * 0.38, s * 0.27);
+    ctx.lineTo(s * 0.29, s * 0.34);
+    ctx.lineTo(s * 0.24, s * 0.28);
+    ctx.closePath();
+    ctx.fill();
+    // Sharp eyes
+    for (const side of [-1, 1]) {
+      const ex = s * 0.5 + side * s * 0.16;
+      const ey = s * 0.50;
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.ellipse(ex, ey, s * 0.085, s * 0.072, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#4e191e';
+      ctx.beginPath();
+      ctx.ellipse(ex, ey + 2, s * 0.06, s * 0.06, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#a0333c';
+      ctx.beginPath();
+      ctx.arc(ex, ey + 9, s * 0.036, 0, Math.PI);
+      ctx.fill();
+      ctx.fillStyle = '#14090c';
+      ctx.beginPath();
+      ctx.arc(ex, ey, s * 0.024, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath();
+      ctx.arc(ex - 5, ey - 5, s * 0.017, 0, Math.PI * 2);
+      ctx.fill();
+      // Upper lash line
+      ctx.strokeStyle = '#140c10';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(ex, ey + 4, s * 0.086, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.stroke();
+      // Determined brows
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(ex - side * 20, ey - 22);
+      ctx.lineTo(ex + side * 22, ey - 32);
+      ctx.stroke();
+    }
+    // Determined mouth
+    ctx.strokeStyle = '#7e3b30';
+    ctx.lineWidth = 3.5;
+    ctx.beginPath();
+    ctx.moveTo(s * 0.45, s * 0.72);
+    ctx.quadraticCurveTo(s * 0.5, s * 0.70, s * 0.56, s * 0.72);
+    ctx.stroke();
+  }, false);
+
+  // Shrine circular courtyard stone floor with glowing subtle wisteria seal
+  const texArena = makeTexture(512, (ctx, s) => {
+    const cx = s / 2, cy = s / 2;
+    const rad = ctx.createRadialGradient(cx, cy, 10, cx, cy, s * 0.52);
+    rad.addColorStop(0, '#3a425a');
+    rad.addColorStop(0.55, '#2b3246');
+    rad.addColorStop(0.86, '#1f2536');
+    rad.addColorStop(1, '#121824');
+    ctx.fillStyle = rad;
+    ctx.fillRect(0, 0, s, s);
+
+    // Flagstone radial rings & wedges
+    ctx.strokeStyle = 'rgba(10,14,24,0.68)';
+    ctx.lineWidth = 3;
+    for (let r = 38; r < s * 0.52; r += 38) {
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+      const segs = Math.max(8, Math.floor(r / 12));
+      const off = (r % 76) * 0.02;
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2 + off;
+        ctx.beginPath();
+        ctx.moveTo(cx + Math.cos(a) * (r - 38), cy + Math.sin(a) * (r - 38));
+        ctx.lineTo(cx + Math.cos(a) * r, cy + Math.sin(a) * r);
+        ctx.stroke();
+      }
+    }
+
+    // Center crimson & pale-wisteria carved shrine circle
+    ctx.strokeStyle = 'rgba(186, 152, 240, 0.34)';
+    ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.arc(cx, cy, 88, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = 'rgba(232, 92, 68, 0.25)';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(cx, cy, 175, 0, Math.PI * 2); ctx.stroke();
+
+    // Subtle wisteria petals / moss specks
+    for (let i = 0; i < 420; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const d = Math.random() * s * 0.49;
+      ctx.fillStyle = Math.random() > 0.72
+        ? 'rgba(195, 165, 255, 0.26)'
+        : (Math.random() > 0.5 ? 'rgba(42, 74, 62, 0.24)' : 'rgba(255,255,255,0.06)');
+      ctx.beginPath();
+      ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, Math.random() * 2.8 + 0.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }, false);
+
+  // Water Breathing slash ribbon texture (stylized Ukiyo-e foam streaks!)
+  const texWaterSlash = makeTexture(256, (ctx, s) => {
+    ctx.clearRect(0, 0, s, s);
+    const g = ctx.createLinearGradient(0, 0, 0, s);
+    g.addColorStop(0.0, 'rgba(255,255,255,0)');
+    g.addColorStop(0.18, 'rgba(40,185,255,0.82)');
+    g.addColorStop(0.55, 'rgba(120,238,255,0.95)');
+    g.addColorStop(0.84, 'rgba(255,255,255,1.0)');
+    g.addColorStop(1.0, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, s, s);
+    // Flowing wave lines
+    ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+    for (let i = 0; i < 6; i++) {
+      ctx.lineWidth = 3 + (i % 3) * 2;
+      const baseY = s * (0.2 + i * 0.12);
+      ctx.beginPath();
+      for (let x = 0; x <= s; x += 8) {
+        const y = baseY + Math.sin((x / s) * Math.PI * 4 + i * 1.4) * 10;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+    // Dark cobalt woodblock ink swirls
+    ctx.strokeStyle = 'rgba(16,74,148,0.65)';
+    ctx.lineWidth = 5;
+    for (let i = 0; i < 3; i++) {
+      const baseY = s * (0.28 + i * 0.22);
+      ctx.beginPath();
+      for (let x = 0; x <= s; x += 10) {
+        const y = baseY + Math.cos((x / s) * Math.PI * 6 + i) * 7;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }, true, true);
+
+  // Hinokami Kagura flame slash ribbon texture
+  const texFlameSlash = makeTexture(256, (ctx, s) => {
+    ctx.clearRect(0, 0, s, s);
+    const g = ctx.createLinearGradient(0, 0, 0, s);
+    g.addColorStop(0.0, 'rgba(255,40,0,0)');
+    g.addColorStop(0.18, 'rgba(218,38,18,0.88)');
+    g.addColorStop(0.55, 'rgba(255,138,24,0.96)');
+    g.addColorStop(0.84, 'rgba(255,245,140,1.0)');
+    g.addColorStop(1.0, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, s, s);
+    // Jagged fire licks
+    ctx.fillStyle = 'rgba(255,250,200,0.9)';
+    for (let i = 0; i < 9; i++) {
+      const x = (i / 9) * s;
+      ctx.beginPath();
+      ctx.moveTo(x, s * 0.85);
+      ctx.lineTo(x + 16, s * (0.28 + (i % 3) * 0.14));
+      ctx.lineTo(x + 32, s * 0.85);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.strokeStyle = 'rgba(130, 14, 10, 0.72)';
+    ctx.lineWidth = 4;
+    for (let i = 0; i < 3; i++) {
+      ctx.beginPath();
+      for (let x = 0; x <= s; x += 10) {
+        const y = s * (0.3 + i * 0.22) + Math.sin((x / s) * Math.PI * 5 + i * 2) * 8;
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+    }
+  }, true, true);
+
+  // Soft telegraph ground ring texture
+  const texRing = makeTexture(256, (ctx, s) => {
+    const cx = s / 2, cy = s / 2;
+    ctx.clearRect(0, 0, s, s);
+    const g = ctx.createRadialGradient(cx, cy, s * 0.12, cx, cy, s * 0.48);
+    g.addColorStop(0.0, 'rgba(255,50,40,0.08)');
+    g.addColorStop(0.75, 'rgba(255,70,50,0.22)');
+    g.addColorStop(0.91, 'rgba(255,140,95,0.95)');
+    g.addColorStop(1.0, 'rgba(255,60,40,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, s * 0.49, 0, Math.PI * 2); ctx.fill();
+  }, false, true);
+
+  // Moon texture
+  const texMoon = makeTexture(256, (ctx, s) => {
+    const cx = s / 2, cy = s / 2;
+    ctx.clearRect(0, 0, s, s);
+    const g = ctx.createRadialGradient(cx, cy, s * 0.2, cx, cy, s * 0.5);
+    g.addColorStop(0.0, 'rgba(255,250,232,1)');
+    g.addColorStop(0.54, 'rgba(255,232,185,1)');
+    g.addColorStop(0.60, 'rgba(255,212,145,0.45)');
+    g.addColorStop(1.0, 'rgba(120,110,180,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(cx, cy, s * 0.5, 0, Math.PI * 2); ctx.fill();
+    // Subtle crater shading
+    ctx.fillStyle = 'rgba(215, 190, 150, 0.24)';
+    ctx.beginPath(); ctx.arc(cx - 24, cy - 12, 20, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 28, cy + 16, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx - 6, cy + 28, 12, 0, Math.PI * 2); ctx.fill();
+  }, false, true);
+
+  /* =========================================================================
+   * 5. GEOMETRY BUILDERS
+   * ========================================================================= */
+  function createMesh(pos, norm, uv, idx) {
+    const mesh = {
+      vboPos: gl.createBuffer(),
+      vboNorm: gl.createBuffer(),
+      vboUV: gl.createBuffer(),
+      ibo: gl.createBuffer(),
+      count: idx.length
+    };
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboPos);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(pos), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboNorm);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(norm), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboUV);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(uv), gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(idx), gl.STATIC_DRAW);
+    return mesh;
+  }
+
+  function buildBox(w = 1, h = 1, d = 1) {
+    const hw = w / 2, hh = h / 2, hd = d / 2;
+    const faces = [
+      // +Z
+      { n:[0,0,1], v:[[-hw,-hh,hd],[hw,-hh,hd],[hw,hh,hd],[-hw,hh,hd]] },
+      // -Z
+      { n:[0,0,-1], v:[[hw,-hh,-hd],[-hw,-hh,-hd],[-hw,hh,-hd],[hw,hh,-hd]] },
+      // +X
+      { n:[1,0,0], v:[[hw,-hh,hd],[hw,-hh,-hd],[hw,hh,-hd],[hw,hh,hd]] },
+      // -X
+      { n:[-1,0,0], v:[[-hw,-hh,-hd],[-hw,-hh,hd],[-hw,hh,hd],[-hw,hh,-hd]] },
+      // +Y
+      { n:[0,1,0], v:[[-hw,hh,hd],[hw,hh,hd],[hw,hh,-hd],[-hw,hh,-hd]] },
+      // -Y
+      { n:[0,-1,0], v:[[-hw,-hh,-hd],[hw,-hh,-hd],[hw,-hh,hd],[-hw,-hh,hd]] }
+    ];
+    const p=[], n=[], uv=[], idx=[];
+    faces.forEach((f, fi) => {
+      const base = fi * 4;
+      f.v.forEach(pt => { p.push(pt[0], pt[1], pt[2]); n.push(f.n[0], f.n[1], f.n[2]); });
+      uv.push(0,0, 1,0, 1,1, 0,1);
+      idx.push(base, base+1, base+2, base, base+2, base+3);
+    });
+    return createMesh(p, n, uv, idx);
+  }
+
+  function buildCylinder(rTop, rBot, h, segs = 12) {
+    const p=[], n=[], uv=[], idx=[];
+    const hh = h / 2;
+    const slope = (rBot - rTop) / h;
+    // Side
+    for (let i = 0; i <= segs; i++) {
+      const t = i / segs;
+      const a = t * Math.PI * 2;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const nx = ca, ny = slope, nz = sa;
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      p.push(ca * rBot, -hh, sa * rBot); n.push(nx/nl, ny/nl, nz/nl); uv.push(t, 0);
+      p.push(ca * rTop, hh, sa * rTop);  n.push(nx/nl, ny/nl, nz/nl); uv.push(t, 1);
+    }
+    for (let i = 0; i < segs; i++) {
+      const b = i * 2;
+      idx.push(b, b+3, b+2, b, b+1, b+3);
+    }
+    // Caps
+    if (rTop > 0.001) {
+      const cIdx = p.length / 3;
+      p.push(0, hh, 0); n.push(0,1,0); uv.push(0.5,0.5);
+      for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        p.push(Math.cos(a)*rTop, hh, Math.sin(a)*rTop); n.push(0,1,0); uv.push(Math.cos(a)*0.5+0.5, Math.sin(a)*0.5+0.5);
+      }
+      for (let i = 0; i < segs; i++) idx.push(cIdx, cIdx+i+2, cIdx+i+1);
+    }
+    if (rBot > 0.001) {
+      const cIdx = p.length / 3;
+      p.push(0, -hh, 0); n.push(0,-1,0); uv.push(0.5,0.5);
+      for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        p.push(Math.cos(a)*rBot, -hh, Math.sin(a)*rBot); n.push(0,-1,0); uv.push(Math.cos(a)*0.5+0.5, Math.sin(a)*0.5+0.5);
+      }
+      for (let i = 0; i < segs; i++) idx.push(cIdx, cIdx+i+1, cIdx+i+2);
+    }
+    return createMesh(p, n, uv, idx);
+  }
+
+  function buildSphere(r = 0.5, stacks = 10, slices = 14) {
+    const p=[], n=[], uv=[], idx=[];
+    for (let y = 0; y <= stacks; y++) {
+      const v = y / stacks;
+      const phi = v * Math.PI;
+      const sp = Math.sin(phi), cp = Math.cos(phi);
+      for (let x = 0; x <= slices; x++) {
+        const u = x / slices;
+        const th = u * Math.PI * 2;
+        const nx = sp * Math.cos(th), ny = cp, nz = sp * Math.sin(th);
+        p.push(nx*r, ny*r, nz*r); n.push(nx, ny, nz); uv.push(u, 1 - v);
+      }
+    }
+    for (let y = 0; y < stacks; y++) {
+      for (let x = 0; x < slices; x++) {
+        const a = y * (slices + 1) + x;
+        const b = a + slices + 1;
+        idx.push(a, a+1, b+1, a, b+1, b);
+      }
+    }
+    return createMesh(p, n, uv, idx);
+  }
+
+  function buildDisc(r = 1, segs = 36) {
+    const p=[0,0,0], n=[0,1,0], uv=[0.5,0.5], idx=[];
+    for (let i = 0; i <= segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      p.push(ca*r, 0, sa*r); n.push(0,1,0); uv.push(ca*0.5+0.5, 1-(sa*0.5+0.5));
+    }
+    for (let i = 0; i < segs; i++) idx.push(0, i+2, i+1);
+    return createMesh(p, n, uv, idx);
+  }
+
+  function buildQuad(w = 1, h = 1) {
+    const hw = w/2, hh = h/2;
+    return createMesh(
+      [-hw,-hh,0, hw,-hh,0, hw,hh,0, -hw,hh,0],
+      [0,0,1, 0,0,1, 0,0,1, 0,0,1],
+      [0,0, 1,0, 1,1, 0,1],
+      [0,1,2, 0,2,3]
+    );
+  }
+
+  // Curved 3D katana slash arc ribbon!
+  function buildSlashArc(innerR, outerR, arcAngle, segs = 22) {
+    const p=[], n=[], uv=[], idx=[];
+    for (let i = 0; i <= segs; i++) {
+      const t = i / segs;
+      const a = -arcAngle * 0.5 + t * arcAngle;
+      const taper = Math.sin(t * Math.PI);
+      const w = (outerR - innerR) * (0.28 + 0.72 * taper);
+      const rIn = outerR - w;
+      const ca = Math.cos(a), sa = Math.sin(a);
+      const waveY = Math.sin(t * Math.PI * 2) * 0.08;
+      p.push(sa * rIn, waveY, ca * rIn);     n.push(0,1,0); uv.push(t * 1.4, 0);
+      p.push(sa * outerR, waveY, ca * outerR); n.push(0,1,0); uv.push(t * 1.4, 1);
+    }
+    for (let i = 0; i < segs; i++) {
+      const b = i * 2;
+      idx.push(b, b+2, b+3, b, b+3, b+1);
+    }
+    return createMesh(p, n, uv, idx);
+  }
+
+  // Shared mesh library
+  const MESH = {
+    box: buildBox(1,1,1),
+    cyl: buildCylinder(0.5, 0.5, 1, 10),
+    cone: buildCylinder(0.02, 0.5, 1, 8),
+    taper: buildCylinder(0.32, 0.5, 1, 10),
+    sphere: buildSphere(0.5, 10, 14),
+    disc: buildDisc(1, 44),
+    quad: buildQuad(1, 1),
+    slashWide: buildSlashArc(1.25, 3.2, Math.PI * 1.05, 22),
+    slashFull: buildSlashArc(1.5, 3.9, Math.PI * 1.85, 30),
+    ringThin: buildSlashArc(0.88, 1.0, Math.PI * 2, 28)
+  };
+
+  /* =========================================================================
+   * 6. DRAW HELPER (Toon + Optional Inverted-Hull Outline)
+   * ========================================================================= */
+  const tmpMVP = M4.create();
+  const tmpVP = M4.create();
+  const tmpView = M4.create();
+  const tmpProj = M4.create();
+  const tmpNorm = new Float32Array(9);
+  const tmpWorld = M4.create();
+  const eyePos = [0, 6, 13];
+  const fogColor = [0.075, 0.085, 0.175];
+  const lanternPos = [[-9.5, 3.4, -7.5], [9.5, 3.4, -7.5]];
+  let currentProg = null;
+
+  function drawMesh(mesh, worldMat, opts = {}) {
+    const color = opts.color || [1,1,1];
+    const emissive = opts.emissive || [0,0,0];
+    const outline = opts.outline || 0;
+    const unlit = opts.unlit ? 1 : 0;
+    const alpha = opts.alpha !== undefined ? opts.alpha : 1;
+    const flash = opts.flash || 0;
+
+    M4.mul(tmpMVP, tmpVP, worldMat);
+
+    // Outline pass (drawn first or backface culled front)
+    if (outline > 0 && alpha >= 0.99) {
+      if (currentProg !== outProg) {
+        gl.useProgram(outProg);
+        currentProg = outProg;
+        gl.enableVertexAttribArray(outLoc.aPos);
+        gl.enableVertexAttribArray(outLoc.aNorm);
+        gl.disableVertexAttribArray(toonLoc.aUV);
+      }
+      gl.enable(gl.CULL_FACE);
+      gl.cullFace(gl.FRONT);
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboPos);
+      gl.vertexAttribPointer(outLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboNorm);
+      gl.vertexAttribPointer(outLoc.aNorm, 3, gl.FLOAT, false, 0, 0);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
+      gl.uniformMatrix4fv(outLoc.uMVP, false, tmpMVP);
+      gl.uniform1f(outLoc.uOutlineWidth, outline);
+      const oc = opts.outlineColor || [0.05, 0.04, 0.08];
+      gl.uniform3f(outLoc.uOutlineColor, oc[0], oc[1], oc[2]);
+      gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+    }
+
+    // Main Toon pass
+    if (currentProg !== toonProg) {
+      gl.useProgram(toonProg);
+      currentProg = toonProg;
+      gl.enableVertexAttribArray(toonLoc.aPos);
+      gl.enableVertexAttribArray(toonLoc.aNorm);
+      gl.enableVertexAttribArray(toonLoc.aUV);
+      gl.uniform3f(toonLoc.uLightDir, 0.35, 0.85, 0.55);
+      gl.uniform3f(toonLoc.uFogColor, fogColor[0], fogColor[1], fogColor[2]);
+      gl.uniform1f(toonLoc.uFogDensity, 0.021);
+      gl.uniform3f(toonLoc.uPointPos0, lanternPos[0][0], lanternPos[0][1], lanternPos[0][2]);
+      gl.uniform3f(toonLoc.uPointPos1, lanternPos[1][0], lanternPos[1][1], lanternPos[1][2]);
+      gl.uniform3f(toonLoc.uPointColor, 1.0, 0.64, 0.25);
+    }
+
+    if (opts.noCull) {
+      gl.disable(gl.CULL_FACE);
+    } else {
+      gl.enable(gl.CULL_FACE);
+      gl.cullFace(gl.BACK);
+    }
+
+    gl.uniform3f(toonLoc.uEyePos, eyePos[0], eyePos[1], eyePos[2]);
+    gl.uniformMatrix4fv(toonLoc.uMVP, false, tmpMVP);
+    gl.uniformMatrix4fv(toonLoc.uModel, false, worldMat);
+    M4.normalMat3(tmpNorm, worldMat);
+    gl.uniformMatrix3fv(toonLoc.uNormalMat, false, tmpNorm);
+    gl.uniform3f(toonLoc.uColor, color[0], color[1], color[2]);
+    gl.uniform3f(toonLoc.uEmissive, emissive[0], emissive[1], emissive[2]);
+    const rc = opts.rimColor || [0.55, 0.72, 1.0];
+    gl.uniform3f(toonLoc.uRimColor, rc[0], rc[1], rc[2]);
+    gl.uniform1f(toonLoc.uRimStrength, opts.rim !== undefined ? opts.rim : 0.42);
+    gl.uniform1f(toonLoc.uAlpha, alpha);
+    gl.uniform1f(toonLoc.uUnlit, unlit);
+    gl.uniform1f(toonLoc.uFlash, flash);
+
+    if (opts.tex) {
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, opts.tex);
+      gl.uniform1i(toonLoc.uTex, 0);
+      gl.uniform1f(toonLoc.uUseTex, 1);
+      const sc = opts.uvScale || [1,1];
+      const sr = opts.uvScroll || [0,0];
+      gl.uniform2f(toonLoc.uUVScale, sc[0], sc[1]);
+      gl.uniform2f(toonLoc.uUVScroll, sr[0], sr[1]);
+    } else {
+      gl.uniform1f(toonLoc.uUseTex, 0);
+    }
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboPos);
+    gl.vertexAttribPointer(toonLoc.aPos, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboNorm);
+    gl.vertexAttribPointer(toonLoc.aNorm, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.vboUV);
+    gl.vertexAttribPointer(toonLoc.aUV, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, mesh.ibo);
+    gl.drawElements(gl.TRIANGLES, mesh.count, gl.UNSIGNED_SHORT, 0);
+  }
+
+  // Hierarchical part helper
+  function part(parent, px, py, pz, rx, ry, rz, sx, sy, sz, mesh, opts) {
+    const loc = M4.composeTRS(tmpWorld, px, py, pz, rx, ry, rz, sx, sy, sz);
+    const out = M4.create();
+    M4.mul(out, parent, loc);
+    drawMesh(mesh, out, opts);
+    return out;
+  }
+
+  function childMat(parent, px, py, pz, rx, ry, rz, sx = 1, sy = 1, sz = 1) {
+    const loc = M4.composeTRS(tmpWorld, px, py, pz, rx, ry, rz, sx, sy, sz);
+    const out = M4.create();
+    M4.mul(out, parent, loc);
+    return out;
+  }
+
+  /* =========================================================================
+   * 7. ENVIRONMENT (Mount Natagumo / Wisteria Shrine Arena)
+   * ========================================================================= */
+  const ARENA_R = 17.5;
+  const bambooProps = [];
+  for (let i = 0; i < 48; i++) {
+    const a = (i / 48) * Math.PI * 2 + rand(-0.04, 0.04);
+    // Keep front torii view lane clear
+    if (Math.abs(angleDiff(a, -Math.PI / 2)) < 0.24) continue;
+    const dist = ARENA_R + rand(1.6, 8.5);
+    bambooProps.push({
+      x: Math.cos(a) * dist,
+      z: Math.sin(a) * dist,
+      h: rand(8.5, 16.5),
+      r: rand(0.16, 0.34),
+      tilt: rand(-0.05, 0.05),
+      hue: rand(0.9, 1.15)
+    });
+  }
+
+  const wisteriaTrees = [
+    { x: -12.5, z: -12.5, s: 1.15 },
+    { x: 12.8, z: -12.0, s: 1.18 },
+    { x: -16.8, z: 3.5, s: 0.95 },
+    { x: 16.8, z: 4.5, s: 0.98 }
+  ];
+
+  const petals = [];
+  for (let i = 0; i < 56; i++) {
+    petals.push({
+      x: rand(-20, 20), y: rand(0.3, 12), z: rand(-20, 14),
+      vx: rand(-0.6, 0.5), vy: rand(-0.8, -0.35), vz: rand(-0.5, 0.5),
+      rot: rand(0, 6.28), vr: rand(-2, 2), size: rand(0.14, 0.24),
+      kind: Math.random() > 0.28 ? 'wisteria' : 'ember'
+    });
+  }
+
+  function renderEnvironment(t) {
+    // Distant luminous harvest moon behind Torii gate
+    const moonMat = M4.composeTRS(M4.create(), 0, 14.5, -42, 0, 0, 0, 16, 16, 1);
+    drawMesh(MESH.quad, moonMat, { tex: texMoon, unlit: true, alpha: 0.96, noCull: true });
+
+    // Circular carved stone courtyard floor
+    const floorMat = M4.composeTRS(M4.create(), 0, 0, 0, 0, 0, 0, ARENA_R + 1.5, 1, ARENA_R + 1.5);
+    drawMesh(MESH.disc, floorMat, { tex: texArena, color: [0.95, 0.95, 1.0], rim: 0.12 });
+
+    // Outer dark grass ring
+    const outerMat = M4.composeTRS(M4.create(), 0, -0.05, 0, 0, 0, 0, ARENA_R + 18, 1, ARENA_R + 18);
+    drawMesh(MESH.disc, outerMat, { color: [0.08, 0.12, 0.13], rim: 0.0 });
+
+    // Stone border curbing posts around arena
+    for (let i = 0; i < 16; i++) {
+      const a = (i / 16) * Math.PI * 2;
+      if (Math.abs(angleDiff(a, -Math.PI / 2)) < 0.28) continue;
+      const px = Math.cos(a) * (ARENA_R + 0.6), pz = Math.sin(a) * (ARENA_R + 0.6);
+      const m = M4.composeTRS(M4.create(), px, 0.35, pz, 0, -a, 0, 1.1, 0.7, 0.55);
+      drawMesh(MESH.box, m, { color: [0.28, 0.31, 0.38], outline: 0.03 });
+    }
+
+    // Iconic vermilion Torii Gate framed beneath the moon
+    const toriiRoot = M4.composeTRS(M4.create(), 0, 0, -ARENA_R - 1.2, 0, 0, 0, 1.15, 1.15, 1.15);
+    const vermilion = [0.80, 0.16, 0.12];
+    const darkWood = [0.12, 0.11, 0.14];
+    part(toriiRoot, -3.4, 4.1, 0, 0, 0, -0.03, 0.68, 8.2, 0.68, MESH.cyl, { color: vermilion, outline: 0.04 });
+    part(toriiRoot, 3.4, 4.1, 0, 0, 0, 0.03, 0.68, 8.2, 0.68, MESH.cyl, { color: vermilion, outline: 0.04 });
+    // Stone bases
+    part(toriiRoot, -3.52, 0.55, 0, 0, 0, 0, 0.96, 1.1, 0.96, MESH.cyl, { color: darkWood, outline: 0.03 });
+    part(toriiRoot, 3.52, 0.55, 0, 0, 0, 0, 0.96, 1.1, 0.96, MESH.cyl, { color: darkWood, outline: 0.03 });
+    // Lower crossbeam (nuki)
+    part(toriiRoot, 0, 6.4, 0, 0, 0, 0, 9.6, 0.48, 0.48, MESH.box, { color: vermilion, outline: 0.04 });
+    // Upper lintel (kasagi) + curved dark cap
+    part(toriiRoot, 0, 8.15, 0, 0, 0, 0, 11.4, 0.58, 0.85, MESH.box, { color: vermilion, outline: 0.04 });
+    part(toriiRoot, 0, 8.58, 0, 0, 0, 0, 12.1, 0.36, 1.05, MESH.box, { color: darkWood, outline: 0.04 });
+    part(toriiRoot, 0, 7.28, 0, 0, 0, 0, 1.2, 1.4, 0.32, MESH.box, { color: darkWood, emissive: [0.16, 0.10, 0.02], outline: 0.03 });
+
+    // Glowing Shrine Stone Lanterns (石燈籠)
+    const flicker = 0.88 + Math.sin(t * 9.5) * 0.1 + Math.sin(t * 17.3) * 0.05;
+    lanternPos.forEach(lp => {
+      const lr = M4.composeTRS(M4.create(), lp[0], 0, lp[2], 0, 0, 0, 1, 1, 1);
+      part(lr, 0, 0.35, 0, 0, 0, 0, 1.3, 0.7, 1.3, MESH.box, { color: [0.36, 0.38, 0.44], outline: 0.03 });
+      part(lr, 0, 1.6, 0, 0, 0, 0, 0.65, 2.0, 0.65, MESH.cyl, { color: [0.42, 0.44, 0.50], outline: 0.03 });
+      part(lr, 0, 2.95, 0, 0, 0, 0, 0.85, 0.85, 0.85, MESH.box, { color: [1.0, 0.78, 0.36], emissive: [1.1 * flicker, 0.62 * flicker, 0.14 * flicker], unlit: true });
+      part(lr, 0, 3.65, 0, 0, Math.PI/4, 0, 1.65, 0.58, 1.65, MESH.cone, { color: [0.24, 0.27, 0.34], outline: 0.03 });
+    });
+
+    // Bamboo groves around perimeter
+    bambooProps.forEach(b => {
+      const m = M4.composeTRS(M4.create(), b.x, b.h * 0.5, b.z, b.tilt, 0, -b.tilt, b.r * 2, b.h, b.r * 2);
+      drawMesh(MESH.cyl, m, { color: [0.12 * b.hue, 0.28 * b.hue, 0.20 * b.hue], rim: 0.32, rimColor: [0.38, 0.62, 0.58] });
+    });
+
+    // Iconic Glowing Wisteria Trees (藤花樹)
+    wisteriaTrees.forEach((tr, idx) => {
+      const root = M4.composeTRS(M4.create(), tr.x, 0, tr.z, 0, idx * 1.4, 0, tr.s, tr.s, tr.s);
+      part(root, 0, 2.8, 0, 0.08, 0, 0.1, 1.25, 5.8, 1.25, MESH.taper, { color: [0.22, 0.15, 0.14], outline: 0.04 });
+      part(root, -1.6, 5.4, 0.6, 0.2, 0, 0.6, 2.2, 1.4, 2.2, MESH.sphere, { color: [0.46, 0.32, 0.72], emissive: [0.14, 0.09, 0.24], rimColor: [0.85, 0.75, 1.0], rim: 0.6 });
+      part(root, 1.6, 5.7, -0.5, -0.1, 0, -0.4, 2.6, 1.6, 2.4, MESH.sphere, { color: [0.56, 0.40, 0.84], emissive: [0.18, 0.12, 0.30], rimColor: [0.92, 0.82, 1.0], rim: 0.65 });
+      part(root, 0.0, 6.2, 0.4, 0, 0, 0, 3.2, 1.8, 2.8, MESH.sphere, { color: [0.66, 0.52, 0.94], emissive: [0.20, 0.14, 0.32], rimColor: [0.95, 0.88, 1.0], rim: 0.7 });
+      part(root, -0.7, 5.9, -0.9, 0, 0, 0, 2.1, 1.35, 2.0, MESH.sphere, { color: [0.58, 0.44, 0.86], emissive: [0.16, 0.11, 0.28], rimColor: [0.92, 0.84, 1.0], rim: 0.65 });
+      // Hanging drooping wisteria clusters gently swaying in night breeze
+      const sway = Math.sin(t * 1.4 + idx) * 0.10;
+      for (let j = 0; j < 8; j++) {
+        const ha = (j / 8) * Math.PI * 2;
+        const hx = Math.cos(ha) * 1.85, hz = Math.sin(ha) * 1.55;
+        const hl = 1.65 + (j % 3) * 0.58;
+        part(root, hx, 5.15 - hl * 0.48, hz, Math.PI + sway, 0, sway * 0.45, 0.44, hl, 0.44, MESH.cone, {
+          color: [0.80, 0.68, 1.0], emissive: [0.28, 0.18, 0.44], unlit: false, rim: 0.55, rimColor: [1, 0.9, 1]
+        });
+      }
+    });
+  }
+
+  /* =========================================================================
+   * 8. ARTICULATED 3D CHARACTER RIGS (Hero Swordsman + Demons + Boss)
+   * ========================================================================= */
+  function renderHero(h, t, ghostAlpha = 1.0) {
+    const isWater = h.style === 'water';
+    const bladeGlow = isWater ? [0.16, 0.78, 1.0] : [1.0, 0.42, 0.10];
+    const bladeCore = isWater ? [0.65, 0.95, 1.0] : [1.0, 0.86, 0.35];
+    const speed = Math.hypot(h.vx, h.vz);
+    const runCycle = speed > 0.35 ? Math.sin(t * 14.5) : 0;
+    const breath = Math.sin(t * 3.1) * 0.04;
+
+    let bodyPitch = speed > 0.4 ? 0.18 : 0;
+    let bodyRoll = 0;
+    let bodyYawOff = 0;
+    let armRX = -0.18, armRZ = 0.44, armRY = -0.12;
+    let armLX = -0.25, armLZ = -0.28;
+    let swordPitch = 0.14, swordRoll = 0.28;
+    let hopY = Math.abs(runCycle) * 0.11;
+    let haoriFlare = speed * 0.032;
+
+    if (h.state === 'attack') {
+      const p = clamp(1 - h.stateTimer / h.stateDur, 0, 1);
+      const swing = Math.sin(p * Math.PI);
+      if (h.comboStep === 1) {
+        bodyYawOff = lerp(-0.9, 1.05, p);
+        armRX = -0.85; armRZ = lerp(-0.6, 0.95, p); armRY = lerp(-1.2, 1.4, p);
+        bodyPitch = 0.22; swordPitch = 0.05;
+      } else if (h.comboStep === 2) {
+        bodyYawOff = lerp(1.05, -1.0, p);
+        armRX = -0.75; armRZ = lerp(0.85, -0.7, p); armRY = lerp(1.3, -1.2, p);
+        bodyPitch = 0.28; swordPitch = 0.25;
+      } else {
+        // Leaping overhead slam (3rd combo hit!)
+        hopY = Math.sin(p * Math.PI) * 1.15;
+        bodyPitch = lerp(-0.32, 0.55, p);
+        armRX = lerp(-2.4, 0.55, p);
+        armLX = lerp(-2.0, 0.35, p);
+        haoriFlare += 0.35 * swing;
+      }
+    } else if (h.state === 'skill') {
+      const p = clamp(1 - h.stateTimer / h.stateDur, 0, 1);
+      if (isWater) {
+        // Water Wheel (水車) vertical somersault!
+        hopY = Math.sin(p * Math.PI) * 1.9;
+        bodyPitch = p * Math.PI * 2.0;
+        armRX = -1.6;
+        haoriFlare += 0.45;
+      } else {
+        // Rising Scorching Sun / Clear Blue Sky
+        hopY = Math.sin(p * Math.PI) * 1.5;
+        bodyYawOff = p * Math.PI * 2.2;
+        armRX = -1.1; armRY = 1.4;
+        haoriFlare += 0.48;
+      }
+    } else if (h.state === 'ult') {
+      const p = clamp(1 - h.stateTimer / h.stateDur, 0, 1);
+      hopY = Math.sin(p * Math.PI) * 1.65;
+      bodyYawOff = p * Math.PI * 4.0;
+      bodyPitch = 0.25;
+      armRX = -1.05; armRY = 1.35;
+      haoriFlare += 0.62;
+    } else if (h.state === 'parry') {
+      bodyPitch = -0.14;
+      armRX = -1.25; armRZ = -0.55; armRY = -0.4;
+      swordPitch = -0.9; swordRoll = 1.2;
+    } else if (h.state === 'dash') {
+      bodyPitch = 0.48;
+      hopY = 0.16;
+      haoriFlare = 0.52;
+    } else if (h.state === 'hurt') {
+      bodyPitch = -0.38;
+      bodyRoll = Math.sin(t * 45) * 0.15;
+    }
+
+    const alpha = ghostAlpha;
+    const isGhost = alpha < 0.99;
+    const fl = h.flash > 0 ? h.flash : 0;
+    const outlineW = isGhost ? 0 : 0.036;
+    const rimC = isWater ? [0.42, 0.9, 1.0] : [1.0, 0.68, 0.24];
+    const tint = isGhost ? bladeGlow : null;
+
+    // Grounded contact shadow blob
+    if (!isGhost) {
+      const shM = M4.composeTRS(M4.create(), h.x, 0.03, h.z, 0, 0, 0, 0.74, 1, 0.74);
+      drawMesh(MESH.disc, shM, { color: [0.02, 0.02, 0.05], alpha: 0.28, unlit: true });
+    }
+
+    const root = M4.composeTRS(M4.create(), h.x, hopY, h.z, bodyPitch, h.yaw + bodyYawOff, bodyRoll, 1, 1, 1);
+
+    // Legs (dark Demon Slayer hakama trousers + white calf wraps + zori)
+    const legL = runCycle * 0.65;
+    const legR = -runCycle * 0.65;
+    const legOpts = { color: tint || [0.18, 0.09, 0.12], outline: outlineW, rimColor: rimC, alpha, flash: fl };
+    const wrapOpts = { color: tint || [0.90, 0.90, 0.94], outline: outlineW * 0.7, alpha, flash: fl };
+    const lLeg = childMat(root, -0.22, 0.72, 0, legL, 0, 0);
+    part(lLeg, 0, -0.22, 0, 0, 0, 0, 0.30, 0.62, 0.32, MESH.box, legOpts);
+    part(lLeg, 0, -0.56, 0, 0, 0, 0, 0.22, 0.28, 0.22, MESH.cyl, wrapOpts);
+    part(lLeg, 0, -0.71, 0.07, 0, 0, 0, 0.20, 0.08, 0.32, MESH.box, { color: tint || [0.68, 0.56, 0.36], alpha });
+
+    const rLeg = childMat(root, 0.22, 0.72, 0, legR, 0, 0);
+    part(rLeg, 0, -0.22, 0, 0, 0, 0, 0.30, 0.62, 0.32, MESH.box, legOpts);
+    part(rLeg, 0, -0.56, 0, 0, 0, 0, 0.22, 0.28, 0.22, MESH.cyl, wrapOpts);
+    part(rLeg, 0, -0.71, 0.07, 0, 0, 0, 0.20, 0.08, 0.32, MESH.box, { color: tint || [0.68, 0.56, 0.36], alpha });
+
+    // Torso (uniform jacket + white belt)
+    const torso = childMat(root, 0, 1.24 + breath, 0, 0, 0, 0);
+    part(torso, 0, 0, 0, 0, 0, 0, 0.68, 0.84, 0.42, MESH.box, { color: tint || [0.16, 0.08, 0.11], outline: outlineW, rimColor: rimC, alpha, flash: fl });
+    part(torso, 0, -0.34, 0, 0, 0, 0, 0.72, 0.13, 0.45, MESH.box, { color: tint || [0.92, 0.90, 0.86], outline: outlineW * 0.7, alpha });
+
+    // Iconic Checkered Green/Black Haori Coat panels & billowing hem!
+    const haoriOpts = {
+      tex: isGhost ? null : texHaori,
+      color: tint || [1, 1, 1],
+      uvScale: [1.3, 1.4],
+      outline: outlineW,
+      rimColor: rimC,
+      alpha,
+      flash: fl
+    };
+    // Back cape panel flaring smoothly with motion
+    part(torso, 0, -0.14, -0.26 - haoriFlare * 0.16, -0.24 - haoriFlare * 0.65, 0, 0, 0.82, 0.98, 0.12, MESH.box, haoriOpts);
+    // Front lapels (open over dark uniform)
+    part(torso, -0.26, -0.12, 0.20, 0.12 + haoriFlare * 0.25, 0.08, 0.04, 0.28, 0.92, 0.10, MESH.box, haoriOpts);
+    part(torso, 0.26, -0.12, 0.20, 0.12 + haoriFlare * 0.25, -0.08, -0.04, 0.28, 0.92, 0.10, MESH.box, haoriOpts);
+    // Shoulder mantle
+    part(torso, 0, 0.36, -0.04, 0, 0, 0, 0.88, 0.18, 0.54, MESH.box, haoriOpts);
+
+    // Head + Face + Spiky Burgundy Hair + Hanafuda Earrings!
+    const head = childMat(torso, 0, 0.76, 0.02, -bodyPitch * 0.3, 0, 0);
+    part(head, 0, 0, 0, 0, 0, 0, 0.60, 0.62, 0.56, MESH.sphere, { color: tint || [0.96, 0.82, 0.70], outline: outlineW, rimColor: rimC, alpha, flash: fl });
+    // Front anime face decal plate
+    if (!isGhost) {
+      part(head, 0, -0.02, 0.298, 0, 0, 0, 0.42, 0.40, 1, MESH.quad, { tex: texHeroFace, color: [1,1,1], rim: 0.15, flash: fl });
+    }
+    // Layered spiky dark burgundy hair
+    const hairOpts = { color: tint || [0.22, 0.07, 0.09], outline: outlineW, rimColor: [0.85, 0.45, 0.45], alpha, flash: fl };
+    part(head, 0, 0.15, -0.05, 0, 0, 0, 0.68, 0.46, 0.64, MESH.sphere, hairOpts);
+    const spikes = [
+      [-0.24, 0.30, -0.18, -0.5, 0.2, 0.5],
+      [0.24, 0.28, -0.18, -0.4, -0.2, -0.5],
+      [0.0, 0.36, -0.16, -0.6, 0, 0.1],
+      [-0.28, 0.12, -0.26, -0.9, 0.3, 0.4],
+      [0.28, 0.12, -0.26, -0.9, -0.3, -0.4],
+      [-0.14, 0.26, 0.18, 0.55, 0, 0.35],
+      [0.14, 0.28, 0.18, 0.45, 0, -0.3]
+    ];
+    spikes.forEach(s => part(head, s[0], s[1], s[2], s[3], s[4], s[5], 0.24, 0.36, 0.22, MESH.cone, hairOpts));
+
+    // Hanafuda earrings dangling dynamically!
+    if (!isGhost) {
+      const esway = Math.sin(t * 7 + speed) * 0.22 + speed * 0.05;
+      part(head, -0.33, -0.18, 0.03, esway, Math.PI * 0.5, 0.1, 0.11, 0.22, 0.02, MESH.box, { tex: texHanafuda, rim: 0.4 });
+      part(head, 0.33, -0.18, 0.03, esway, -Math.PI * 0.5, -0.1, 0.11, 0.22, 0.02, MESH.box, { tex: texHanafuda, rim: 0.4 });
+    }
+
+    // Left arm
+    const lArm = childMat(torso, -0.48, 0.26, 0, armLX + legR * 0.45, 0, armLZ);
+    part(lArm, 0, -0.24, 0, 0, 0, 0, 0.28, 0.56, 0.30, MESH.box, haoriOpts);
+    part(lArm, 0, -0.52, 0, 0, 0, 0, 0.18, 0.18, 0.18, MESH.sphere, { color: tint || [0.96, 0.82, 0.70], outline: outlineW * 0.6, alpha });
+
+    // Right arm + Nichirin Katana!
+    const rArm = childMat(torso, 0.48, 0.26, 0, armRX + legL * 0.3, armRY, armRZ);
+    part(rArm, 0, -0.24, 0, 0, 0, 0, 0.28, 0.56, 0.30, MESH.box, haoriOpts);
+    const hand = childMat(rArm, 0, -0.52, 0.05, swordPitch, 0, swordRoll);
+    part(hand, 0, 0, 0, 0, 0, 0, 0.19, 0.19, 0.19, MESH.sphere, { color: tint || [0.96, 0.82, 0.70], outline: outlineW * 0.6, alpha });
+
+    // Katana hilt, tsuba guard, black nichirin blade with glowing edge
+    part(hand, 0, 0, -0.18, Math.PI/2, 0, 0, 0.07, 0.44, 0.07, MESH.cyl, { color: tint || [0.16, 0.06, 0.08], outline: outlineW * 0.4, alpha });
+    part(hand, 0, 0, 0.05, Math.PI/2, 0, 0, 0.22, 0.04, 0.22, MESH.cyl, { color: tint || [0.12, 0.12, 0.16], alpha });
+    // Main black nichirin blade pointing forward (+Z)
+    part(hand, 0, 0, 1.05, 0, 0, 0, 0.04, 0.13, 2.02, MESH.box, {
+      color: tint || [0.12, 0.14, 0.18],
+      emissive: (h.state === 'attack' || h.state === 'skill' || h.state === 'ult' || h.breath >= 80) ? bladeGlow : [bladeGlow[0]*0.15, bladeGlow[1]*0.15, bladeGlow[2]*0.15],
+      outline: outlineW * 0.45,
+      alpha
+    });
+    // Glowing breathing edge strip
+    part(hand, 0, -0.055, 1.05, 0, 0, 0, 0.025, 0.045, 2.04, MESH.box, {
+      color: bladeCore, emissive: bladeGlow, unlit: true, alpha: alpha * (h.state === 'idle' ? 0.55 : 0.95)
+    });
+
+    // Parry golden shield aura flash
+    if (!isGhost && h.state === 'parry') {
+      const pm = M4.composeTRS(M4.create(), h.x + Math.sin(h.yaw)*0.95, 1.3, h.z + Math.cos(h.yaw)*0.95, Math.PI/2, h.yaw, 0, 0.95, 1, 0.95);
+      drawMesh(MESH.ringThin, pm, { color: [1, 0.9, 0.45], emissive: [1, 0.8, 0.3], unlit: true, alpha: 0.72, noCull: true });
+    }
+  }
+
+  // Render Demon enemies (3 distinct designs: 'minion', 'twin', 'boss')
+  function renderDemon(e, t) {
+    const isBoss = e.kind === 'boss';
+    const isTwin = e.kind === 'twin';
+    const sc = isBoss ? 1.85 : (isTwin ? 1.08 : 1.12);
+    const fl = e.flash > 0 ? e.flash : 0;
+    const walk = Math.hypot(e.vx, e.vz) > 0.25 ? Math.sin(t * (isTwin ? 13 : 8.5) + e.seed) : 0;
+    let pitch = 0.16;
+    let armRX = -0.5, armLX = -0.5;
+    let hopY = Math.abs(walk) * 0.08;
+
+    if (e.aiState === 'windup') {
+      pitch = -0.22;
+      armRX = -2.25; armLX = -2.0;
+    } else if (e.aiState === 'strike') {
+      pitch = 0.48;
+      armRX = 0.35; armLX = 0.15;
+    } else if (e.aiState === 'stagger') {
+      pitch = -0.35 + Math.sin(t * 26) * 0.1;
+    }
+
+    // Telegraph ground ring right beneath attacking demon!
+    if (e.aiState === 'windup') {
+      const p = clamp(1 - e.aiTimer / e.windupDur, 0, 1);
+      const rScale = e.attackRange * (0.45 + 0.55 * p);
+      const tm = M4.composeTRS(M4.create(), e.x, 0.05, e.z, 0, 0, 0, rScale, 1, rScale);
+      drawMesh(MESH.disc, tm, { tex: texRing, color: [1.0, 0.25, 0.2], emissive: [0.95, 0.12, 0.1], unlit: true, alpha: 0.45 + p * 0.45, noCull: true });
+    }
+
+    // Contact shadow
+    const shM = M4.composeTRS(M4.create(), e.x, 0.03, e.z, 0, 0, 0, 0.74 * sc, 1, 0.74 * sc);
+    drawMesh(MESH.disc, shM, { color: [0.02, 0.02, 0.05], alpha: 0.28, unlit: true });
+
+    const root = M4.composeTRS(M4.create(), e.x, hopY, e.z, pitch, e.yaw, 0, sc, sc, sc);
+    const skin = isBoss ? [0.58, 0.12, 0.16] : (isTwin ? [0.24, 0.18, 0.36] : [0.26, 0.34, 0.44]);
+    const rim = isBoss ? [1.0, 0.32, 0.18] : (isTwin ? [0.85, 0.28, 0.95] : [0.95, 0.26, 0.32]);
+    const cloth = isBoss ? [0.10, 0.07, 0.10] : [0.15, 0.12, 0.18];
+    const sOpts = { color: skin, outline: 0.036, rimColor: rim, rim: 0.65, flash: fl };
+
+    // Legs
+    part(root, -0.24, 0.56, 0, walk * 0.5, 0, 0, 0.32, 0.92, 0.34, MESH.box, sOpts);
+    part(root, 0.24, 0.56, 0, -walk * 0.5, 0, 0, 0.32, 0.92, 0.34, MESH.box, sOpts);
+    // Tattered sash / loincloth
+    part(root, 0, 0.86, 0, 0, 0, 0, 0.86, 0.38, 0.58, MESH.box, { color: cloth, outline: 0.03, flash: fl });
+    // Muscular hunched torso
+    part(root, 0, 1.38, 0.06, 0.12, 0, 0, isBoss ? 1.05 : 0.88, 0.94, 0.58, MESH.box, sOpts);
+
+    // Boss glowing crimson kanji bead halo behind back (Akaza / Upper Rank vibe!)
+    if (isBoss) {
+      for (let i = 0; i < 6; i++) {
+        const a = (i / 6) * Math.PI * 2 + t * 1.1;
+        const bx = Math.cos(a) * 1.15, by = 1.6 + Math.sin(a) * 0.92;
+        part(root, bx, by, -0.46, 0, 0, a, 0.28, 0.28, 0.28, MESH.sphere, {
+          color: [1.0, 0.32, 0.18], emissive: [1.2, 0.22, 0.08], unlit: true
+        });
+      }
+      // Armored shoulder pauldrons
+      part(root, -0.68, 1.72, 0.04, 0, 0, 0.25, 0.48, 0.42, 0.52, MESH.sphere, { color: [0.16, 0.08, 0.10], outline: 0.04, rimColor: rim });
+      part(root, 0.68, 1.72, 0.04, 0, 0, -0.25, 0.48, 0.42, 0.52, MESH.sphere, { color: [0.16, 0.08, 0.10], outline: 0.04, rimColor: rim });
+    }
+
+    // Head + Horns + Glowing Crimson Eyes
+    const head = childMat(root, 0, 2.02, 0.18, -pitch * 0.35, 0, 0);
+    part(head, 0, 0, 0, 0, 0, 0, 0.56, 0.58, 0.54, MESH.sphere, sOpts);
+    // Glowing fierce demon eyes
+    part(head, -0.14, 0.04, 0.26, 0, 0, 0.2, 0.14, 0.08, 0.08, MESH.box, { color: [1.0, 0.88, 0.25], emissive: [1.4, 0.35, 0.1], unlit: true });
+    part(head, 0.14, 0.04, 0.26, 0, 0, -0.2, 0.14, 0.08, 0.08, MESH.box, { color: [1.0, 0.88, 0.25], emissive: [1.4, 0.35, 0.1], unlit: true });
+    // Horns
+    const hornCol = isBoss ? [0.95, 0.82, 0.58] : [0.85, 0.80, 0.72];
+    part(head, -0.20, 0.32, 0.08, 0.3, 0, 0.42, 0.14, isBoss ? 0.65 : 0.36, 0.14, MESH.cone, { color: hornCol, outline: 0.03 });
+    part(head, 0.20, 0.32, 0.08, 0.3, 0, -0.42, 0.14, isBoss ? 0.65 : 0.36, 0.14, MESH.cone, { color: hornCol, outline: 0.03 });
+
+    // Arms + Claws / Twin Blood Sickles
+    const lArm = childMat(root, isBoss ? -0.68 : -0.56, 1.56, 0.04, armLX - walk * 0.4, 0, 0.18);
+    const rArm = childMat(root, isBoss ? 0.68 : 0.56, 1.56, 0.04, armRX + walk * 0.4, 0, -0.18);
+    part(lArm, 0, -0.34, 0.1, 0, 0, 0, 0.28, 0.78, 0.28, MESH.box, sOpts);
+    part(rArm, 0, -0.34, 0.1, 0, 0, 0, 0.28, 0.78, 0.28, MESH.box, sOpts);
+
+    if (isTwin || isBoss) {
+      const wepCol = isBoss ? [1.0, 0.18, 0.18] : [0.95, 0.24, 0.68];
+      part(lArm, 0, -0.72, 0.48, 0.1, 0, 0, 0.08, 0.18, isBoss ? 1.35 : 1.05, MESH.box, { color: wepCol, emissive: [wepCol[0]*0.8, 0.08, wepCol[2]*0.3], unlit: true });
+      part(rArm, 0, -0.72, 0.48, 0.1, 0, 0, 0.08, 0.18, isBoss ? 1.35 : 1.05, MESH.box, { color: wepCol, emissive: [wepCol[0]*0.8, 0.08, wepCol[2]*0.3], unlit: true });
+    } else {
+      part(lArm, 0, -0.74, 0.2, 0.6, 0, 0, 0.22, 0.28, 0.22, MESH.cone, { color: [0.92, 0.88, 0.82] });
+      part(rArm, 0, -0.74, 0.2, 0.6, 0, 0, 0.22, 0.28, 0.22, MESH.cone, { color: [0.92, 0.88, 0.82] });
+    }
+  }
+
+  /* =========================================================================
+   * 9. VFX: 3D Slash Ribbons, Particles, Shockwaves, Projectiles & Afterimages
+   * ========================================================================= */
+  const slashes = [];
+  const particles = [];
+  const ghosts = [];
+  const projectiles = [];
+  const popups = [];
+
+  function spawnSlash(x, y, z, yaw, style, opts = {}) {
+    slashes.push({
+      x, y, z, yaw,
+      style,
+      full: !!opts.full,
+      rx: opts.rx || 0,
+      rz: opts.rz || 0,
+      scale: opts.scale || 1.0,
+      life: 0,
+      maxLife: opts.dur || 0.28,
+      spin: opts.spin || 10.0,
+      dir: opts.dir || 1
+    });
+  }
+
+  function spawnParticles(x, y, z, count, color, speed = 5, size = 0.2, grav = 7.5, life = 0.45) {
+    for (let i = 0; i < count; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const sp = rand(speed * 0.35, speed);
+      particles.push({
+        x, y, z,
+        vx: Math.cos(a) * sp,
+        vy: rand(1.2, speed * 0.85),
+        vz: Math.sin(a) * sp,
+        color, size: rand(size * 0.6, size * 1.4),
+        grav, life: 0, maxLife: rand(life * 0.6, life * 1.25)
+      });
+    }
+  }
+
+  function spawnPopup(x, y, z, text, color = '#fff', size = 20) {
+    popups.push({ x: x + rand(-0.4, 0.4), y, z, text, color, size, life: 0, maxLife: 0.78 });
+  }
+
+  function spawnBanner(text, color) {
+    const anchor = document.getElementById('banner-anchor');
+    const el = document.createElement('div');
+    el.className = 'technique-banner fixed left-1/2 top-[28%] whitespace-nowrap font-serif font-black text-2xl sm:text-4xl pointer-events-none';
+    el.style.color = color;
+    el.textContent = text;
+    anchor.appendChild(el);
+    setTimeout(() => el.remove(), 1400);
+  }
+
+  function screenFlash(rgba) {
+    const el = document.getElementById('flash-overlay');
+    el.style.background = rgba;
+    el.style.opacity = '1';
+    setTimeout(() => { el.style.opacity = '0'; }, 90);
+  }
+
+  /* =========================================================================
+   * 10. GAME STATE, WAVES & COMBAT LOGIC
+   * ========================================================================= */
+  const state = {
+    mode: 'title', // title | playing | paused | victory | defeat
+    difficulty: 'normal',
+    wave: 1,
+    maxWaves: 3,
+    waveClearTimer: 0,
+    bossActive: false,
+    score: 0,
+    combo: 0,
+    comboTimer: 0,
+    maxCombo: 0,
+    parryCount: 0,
+    elapsed: 0,
+    hitstop: 0,
+    slowMoTimer: 0,
+    shake: 0,
+    fovKick: 0,
+    camYaw: 0,
+    lockTarget: null,
+    hero: null,
+    enemies: []
+  };
+
+  function createHero() {
+    return {
+      x: 0, z: 5.5, vx: 0, vz: 0, yaw: Math.PI,
+      hp: 120, maxHp: 120, hpTrail: 120,
+      breath: 60, maxBreath: 100,
+      style: 'water', // 'water' | 'flame'
+      state: 'idle', // idle | attack | dash | parry | skill | ult | hurt
+      stateTimer: 0, stateDur: 0.25,
+      comboStep: 0, comboReset: 0, attackQueued: false,
+      invuln: 0, flash: 0,
+      cdDash: 0, cdParry: 0, cdSkill: 0, cdUlt: 0,
+      hitIds: new Set()
+    };
+  }
+
+  function spawnWave(waveNum) {
+    state.wave = waveNum;
+    state.enemies = [];
+    state.bossActive = false;
+    const diffMult = state.difficulty === 'hashira' ? 1.38 : 1.0;
+
+    if (waveNum === 1) {
+      spawnBanner('第壹波・藤襲夜襲', '#9be7ff');
+      [[-5, -4], [5, -4], [0, -7]].forEach((p, i) => {
+        state.enemies.push(makeEnemy('minion', p[0], p[1], diffMult, i));
+      });
+    } else if (waveNum === 2) {
+      spawnBanner('第貳波・血鐮雙鬼', '#e099ff');
+      [[-6.5, -5], [6.5, -5], [-3, -8.5], [3, -8.5]].forEach((p, i) => {
+        state.enemies.push(makeEnemy(i < 2 ? 'twin' : 'minion', p[0], p[1], diffMult, i));
+      });
+    } else {
+      spawnBanner('最終波・赤鬼大將降臨', '#ff6b4a');
+      state.bossActive = true;
+      state.enemies.push(makeEnemy('boss', 0, -7.5, diffMult, 0));
+      state.enemies.push(makeEnemy('twin', -7.5, -4, diffMult, 1));
+    }
+    SoundFX.taiko();
+    updateWaveHUD();
+  }
+
+  function makeEnemy(kind, x, z, diffMult, seed) {
+    const isBoss = kind === 'boss';
+    const isTwin = kind === 'twin';
+    const maxHp = Math.round((isBoss ? 480 : isTwin ? 125 : 90) * diffMult);
+    return {
+      id: Math.random().toString(36).slice(2),
+      kind, x, z, vx: 0, vz: 0, yaw: 0, seed,
+      hp: maxHp, maxHp, hpTrail: maxHp,
+      stagger: 0, maxStagger: isBoss ? 100 : 40,
+      radius: isBoss ? 1.55 : 0.85,
+      speed: (isBoss ? 3.8 : isTwin ? 5.6 : 3.6) * (diffMult > 1 ? 1.12 : 1),
+      damage: Math.round((isBoss ? 22 : isTwin ? 14 : 11) * diffMult),
+      attackRange: isBoss ? 4.4 : isTwin ? 2.9 : 2.5,
+      aiState: 'chase', // chase | windup | strike | recover | stagger
+      aiTimer: 0.5,
+      windupDur: isBoss ? 0.82 : isTwin ? 0.56 : 0.68,
+      didStrike: false,
+      flash: 0, burnTimer: 0, burnTick: 0,
+      phase2: false
+    };
+  }
+
+  function startGame() {
+    SoundFX.ensure();
+    state.mode = 'playing';
+    state.score = 0;
+    state.combo = 0;
+    state.comboTimer = 0;
+    state.maxCombo = 0;
+    state.parryCount = 0;
+    state.elapsed = 0;
+    state.hitstop = 0;
+    state.slowMoTimer = 0;
+    state.shake = 0;
+    state.hero = createHero();
+    slashes.length = 0; particles.length = 0; ghosts.length = 0; projectiles.length = 0; popups.length = 0;
+
+    document.getElementById('title-screen').classList.add('hidden');
+    document.getElementById('pause-screen').classList.add('hidden');
+    document.getElementById('pause-screen').classList.remove('flex');
+    document.getElementById('result-screen').classList.add('hidden');
+    document.getElementById('result-screen').classList.remove('flex');
+    document.getElementById('hud').classList.remove('hidden');
+    document.getElementById('hud').classList.add('flex');
+
+    updateFormUI();
+    spawnWave(1);
+    SoundFX.startBGM();
+  }
+
+  function finishGame(victory) {
+    state.mode = victory ? 'victory' : 'defeat';
+    SoundFX.stopBGM();
+    if (victory) SoundFX.ult(state.hero.style); else SoundFX.taiko();
+    const res = document.getElementById('result-screen');
+    res.classList.remove('hidden');
+    res.classList.add('flex');
+    document.getElementById('result-sub').textContent = victory ? '全數惡鬼討伐成功' : '呼吸被打亂了...';
+    document.getElementById('result-title').textContent = victory ? '勝利' : '敗北';
+    const rank = !victory ? 'C' : (state.score >= 3800 && state.hero.hp > 50 ? 'S' : state.score >= 2500 ? 'A' : 'B');
+    document.getElementById('result-rank').textContent = rank;
+    document.getElementById('res-score').textContent = state.score.toLocaleString();
+    document.getElementById('res-combo').textContent = state.maxCombo;
+    document.getElementById('res-parry').textContent = state.parryCount;
+    const m = Math.floor(state.elapsed / 60), s = Math.floor(state.elapsed % 60);
+    document.getElementById('res-time').textContent = `${m}:${String(s).padStart(2, '0')}`;
+  }
+
+  /* =========================================================================
+   * 11. PLAYER ACTIONS (Slash Combo, Dash, Parry, Switch Form, Skill, Ult)
+   * ========================================================================= */
+  function findNearestEnemy(maxDist = 14) {
+    let best = null, bd = maxDist;
+    for (const e of state.enemies) {
+      if (e.hp <= 0) continue;
+      const d = Math.hypot(e.x - state.hero.x, e.z - state.hero.z);
+      if (d < bd) { bd = d; best = e; }
+    }
+    return best;
+  }
+
+  function faceNearest() {
+    const t = findNearestEnemy(9.5);
+    if (t) {
+      state.hero.yaw = Math.atan2(t.x - state.hero.x, t.z - state.hero.z);
+      state.lockTarget = t;
+    }
+  }
+
+  function doSlash() {
+    if (state.mode !== 'playing') return;
+    const h = state.hero;
+    if (h.state === 'attack') {
+      if (h.stateTimer < h.stateDur * 0.65) h.attackQueued = true;
+      return;
+    }
+    if (h.state !== 'idle' && h.state !== 'dash') return;
+    faceNearest();
+    h.comboStep = (h.comboReset > 0 && h.comboStep < 3) ? h.comboStep + 1 : 1;
+    h.comboReset = 0.85;
+    h.state = 'attack';
+    h.stateDur = h.comboStep === 3 ? 0.38 : 0.24;
+    h.stateTimer = h.stateDur;
+    h.attackQueued = false;
+    h.hitIds.clear();
+
+    // Forward lunge toward enemy
+    const lunge = h.comboStep === 3 ? 9.5 : 5.8;
+    h.vx = Math.sin(h.yaw) * lunge;
+    h.vz = Math.cos(h.yaw) * lunge;
+
+    const isWater = h.style === 'water';
+    SoundFX.slash(h.style, h.comboStep);
+    spawnSlash(h.x, h.comboStep === 3 ? 1.55 : 1.25, h.z, h.yaw, h.style, {
+      rx: h.comboStep === 1 ? 0.14 : (h.comboStep === 2 ? -0.22 : 1.15),
+      rz: h.comboStep === 1 ? 0.18 : (h.comboStep === 2 ? -0.35 : 0.0),
+      scale: h.comboStep === 3 ? 1.32 : 1.05,
+      dur: h.comboStep === 3 ? 0.32 : 0.22,
+      dir: h.comboStep === 2 ? -1 : 1
+    });
+
+    if (h.comboStep === 3) {
+      spawnBanner(isWater ? '壹之型・水面斬擊' : '圓舞・連閃', isWater ? '#5ee7ff' : '#ffb84d');
+    }
+
+    const dmg = Math.round((isWater ? 20 : 25) * (h.comboStep === 3 ? 1.55 : h.comboStep === 2 ? 1.15 : 1.0));
+    dealArcDamage(h.comboStep === 3 ? 4.8 : 4.1, Math.PI * 0.92, dmg, h.comboStep === 3, 6.5);
+  }
+
+  function doDash() {
+    if (state.mode !== 'playing') return;
+    const h = state.hero;
+    if (h.cdDash > 0 || h.state === 'ult') return;
+    h.state = 'dash';
+    h.stateDur = 0.22;
+    h.stateTimer = 0.22;
+    h.cdDash = 0.52;
+    h.invuln = 0.30;
+    const inp = getMoveInput();
+    if (Math.hypot(inp.x, inp.y) > 0.15) {
+      h.yaw = Math.atan2(inp.x, inp.y);
+    }
+    h.vx = Math.sin(h.yaw) * 18.5;
+    h.vz = Math.cos(h.yaw) * 18.5;
+
+    // Check Perfect Dodge window (dodging near an enemy in windup!)
+    let perfect = false;
+    for (const e of state.enemies) {
+      if (e.aiState === 'windup' && Math.hypot(e.x - h.x, e.z - h.z) < e.attackRange + 2.2) {
+        perfect = true; break;
+      }
+    }
+    if (perfect) {
+      state.slowMoTimer = 0.52;
+      state.parryCount++;
+      h.breath = clamp(h.breath + 26, 0, h.maxBreath);
+      state.score += 180;
+      SoundFX.perfectDodge();
+      spawnBanner('極限閃避！全集中', '#67e8f9');
+      spawnPopup(h.x, 2.5, h.z, '極限閃避', '#67e8f9', 24);
+      screenFlash('rgba(80,220,255,0.28)');
+    } else {
+      SoundFX.slash(h.style, 1);
+    }
+
+    // Spawn cyan/flame afterimage ghosts
+    for (let i = 0; i < 3; i++) {
+      ghosts.push({
+        x: h.x - Math.sin(h.yaw) * i * 0.4, z: h.z - Math.cos(h.yaw) * i * 0.4,
+        yaw: h.yaw, style: h.style, life: 0, maxLife: 0.28 + i * 0.06
+      });
+    }
+    spawnParticles(h.x, 0.8, h.z, 10, h.style === 'water' ? [0.25,0.85,1] : [1,0.55,0.15], 5.5, 0.16, 4, 0.35);
+  }
+
+  function doParry() {
+    if (state.mode !== 'playing') return;
+    const h = state.hero;
+    if (h.cdParry > 0 || h.state === 'ult') return;
+    faceNearest();
+    h.state = 'parry';
+    h.stateDur = 0.34;
+    h.stateTimer = 0.34;
+    h.cdParry = 0.72;
+    h.vx *= 0.2; h.vz *= 0.2;
+    SoundFX.switchForm(h.style);
+  }
+
+  function doSwitchForm() {
+    if (state.mode !== 'playing') return;
+    const h = state.hero;
+    h.style = h.style === 'water' ? 'flame' : 'water';
+    SoundFX.switchForm(h.style);
+    updateFormUI();
+    spawnBanner(h.style === 'water' ? '水之呼吸' : '火之神神樂', h.style === 'water' ? '#58dcff' : '#ff9a2e');
+    spawnParticles(h.x, 1.3, h.z, 18, h.style === 'water' ? [0.25,0.88,1] : [1,0.52,0.14], 7, 0.22, 2.5, 0.48);
+  }
+
+  function doSkill() {
+    if (state.mode !== 'playing') return;
+    const h = state.hero;
+    if (h.cdSkill > 0 || h.breath < 20) {
+      if (h.breath < 20) spawnPopup(h.x, 2.4, h.z, '呼吸不足', '#94a3b8', 16);
+      return;
+    }
+    faceNearest();
+    h.breath = clamp(h.breath - 20, 0, h.maxBreath);
+    h.cdSkill = 3.2;
+    h.state = 'skill';
+    h.stateDur = 0.46;
+    h.stateTimer = 0.46;
+    h.invuln = 0.45;
+    h.vx = Math.sin(h.yaw) * 12;
+    h.vz = Math.cos(h.yaw) * 12;
+    const isWater = h.style === 'water';
+    SoundFX.ult(h.style);
+    state.fovKick = 0.14;
+    spawnBanner(isWater ? '貳之型・水車！' : '火之神神樂・碧羅之天！', isWater ? '#4fe3ff' : '#ffae38');
+    spawnSlash(h.x, 1.4, h.z, h.yaw, h.style, { full: true, scale: 1.35, rx: isWater ? 1.35 : 0.2, dur: 0.45, spin: 14 });
+    spawnParticles(h.x, 1.2, h.z, 28, isWater ? [0.25,0.88,1] : [1,0.48,0.12], 9.5, 0.24, 3.5, 0.55);
+    dealArcDamage(5.6, Math.PI * 2, isWater ? 52 : 68, true, 12);
+    state.shake = 0.45;
+  }
+
+  function doUlt() {
+    if (state.mode !== 'playing') return;
+    const h = state.hero;
+    if (h.breath < 75 || h.cdUlt > 0) {
+      spawnPopup(h.x, 2.5, h.z, '全集中蓄力中', '#fbbf24', 16);
+      return;
+    }
+    faceNearest();
+    h.breath = 0;
+    h.cdUlt = 6.0;
+    h.state = 'ult';
+    h.stateDur = 0.78;
+    h.stateTimer = 0.78;
+    h.invuln = 0.95;
+    const isWater = h.style === 'water';
+    SoundFX.ult(h.style);
+    state.hitstop = 0.08;
+    state.shake = 0.85;
+    state.fovKick = 0.22;
+    screenFlash(isWater ? 'rgba(60,210,255,0.38)' : 'rgba(255,115,28,0.42)');
+    spawnBanner(isWater ? '拾之型・生生流轉！' : '火之神神樂・圓舞！！', isWater ? '#70f0ff' : '#ffd84d');
+    for (let i = 0; i < 3; i++) {
+      setTimeout(() => {
+        if (state.mode !== 'playing') return;
+        spawnSlash(h.x, 1.0 + i * 0.45, h.z, h.yaw + i * 1.1, h.style, { full: true, scale: 1.65 + i * 0.28, rx: (i - 1) * 0.22, dur: 0.52, spin: 16 * (i % 2 ? -1 : 1) });
+        spawnParticles(h.x, 1.3, h.z, 26, isWater ? [0.35,0.92,1] : [1,0.72,0.16], 11.5, 0.28, 3, 0.65);
+        dealArcDamage(7.6, Math.PI * 2, isWater ? 48 : 62, true, 16);
+      }, i * 170);
+    }
+  }
+
+  function dealArcDamage(range, arc, baseDmg, heavy = false, kb = 6) {
+    const h = state.hero;
+    let landed = 0;
+    for (const e of state.enemies) {
+      if (e.hp <= 0) continue;
+      const dx = e.x - h.x, dz = e.z - h.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist > range + e.radius) continue;
+      const ang = Math.atan2(dx, dz);
+      if (arc < Math.PI * 1.95 && Math.abs(angleDiff(h.yaw, ang)) > arc * 0.55) continue;
+
+      const isCrit = heavy || Math.random() < 0.22;
+      const finalDmg = Math.round(baseDmg * (isCrit ? 1.35 : 1.0));
+      e.hp = Math.max(0, e.hp - finalDmg);
+      e.flash = 0.2;
+      e.stagger = clamp(e.stagger + (heavy ? 32 : 14), 0, e.maxStagger);
+      if (h.style === 'flame') e.burnTimer = 3.2;
+
+      if (e.stagger >= e.maxStagger && e.aiState !== 'stagger') {
+        e.aiState = 'stagger';
+        e.aiTimer = 1.6;
+        e.stagger = 0;
+        spawnPopup(e.x, e.kind === 'boss' ? 4.3 : 2.8, e.z, '破綻！', '#ffd84d', 24);
+      }
+
+      // Knockback
+      const nx = dist > 0.01 ? dx / dist : Math.sin(h.yaw);
+      const nz = dist > 0.01 ? dz / dist : Math.cos(h.yaw);
+      const resist = e.kind === 'boss' ? 0.35 : 1.0;
+      e.vx += nx * kb * resist;
+      e.vz += nz * kb * resist;
+
+      // Combo & Breathing gain
+      state.combo++;
+      state.comboTimer = 3.6;
+      if (state.combo > state.maxCombo) state.maxCombo = state.combo;
+      h.breath = clamp(h.breath + (heavy ? 12 : 7), 0, h.maxBreath);
+      state.score += finalDmg * 3 + state.combo * 5;
+      landed++;
+
+      const col = isCrit ? '#ffd84d' : (h.style === 'water' ? '#70e8ff' : '#ff8a38');
+      spawnPopup(e.x, e.kind === 'boss' ? 3.8 : 2.3, e.z, `${finalDmg}${isCrit ? '!' : ''}`, col, isCrit ? 26 : 19);
+      spawnParticles(e.x, 1.3, e.z, heavy ? 16 : 9, h.style === 'water' ? [0.4,0.95,1] : [1,0.55,0.12], 7.5, 0.2, 6, 0.42);
+
+      if (e.hp <= 0) {
+        state.score += e.kind === 'boss' ? 1200 : e.kind === 'twin' ? 350 : 200;
+        spawnParticles(e.x, 1.4, e.z, 28, [0.95, 0.28, 0.22], 9, 0.26, 4.5, 0.68);
+        spawnPopup(e.x, 2.6, e.z, '惡鬼消滅', '#fda4af', 22);
+      }
+    }
+
+    if (landed > 0) {
+      SoundFX.hit(heavy, h.style);
+      state.hitstop = Math.max(state.hitstop, heavy ? 0.058 : 0.032);
+      state.shake = Math.max(state.shake, heavy ? 0.38 : 0.16);
+      updateComboHUD();
+    }
+  }
+
+  /* =========================================================================
+   * 12. INPUT HANDLING (Multi-touch Mobile Joystick + Keyboard/Mouse)
+   * ========================================================================= */
+  const keys = {};
+  const joy = { active: false, id: null, cx: 0, cy: 0, dx: 0, dy: 0 };
+
+  window.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    keys[k] = true;
+    if (state.mode !== 'playing') return;
+    if (k === 'j') doSlash();
+    else if (k === 'k' || k === ' ' || k === 'shift') doDash();
+    else if (k === 'l') doParry();
+    else if (k === 'q' || k === 'e') doSwitchForm();
+    else if (k === 'u' || k === '1') doSkill();
+    else if (k === 'i' || k === '2') doUlt();
+  });
+  window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+  // Canvas mouse clicks for desktop slash / parry
+  canvas.addEventListener('pointerdown', e => {
+    if (state.mode !== 'playing' || e.pointerType === 'touch') return;
+    if (e.button === 0) doSlash();
+    else if (e.button === 2) doParry();
+  });
+  canvas.addEventListener('contextmenu', e => e.preventDefault());
+
+  // Touch Virtual Joystick
+  const joyZone = document.getElementById('joystick-zone');
+  const joyKnob = document.getElementById('joy-knob');
+  const MAX_JOY = 42;
+
+  joyZone.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    joy.active = true;
+    joy.id = e.pointerId;
+    const rect = joyZone.getBoundingClientRect();
+    joy.cx = rect.left + rect.width / 2;
+    joy.cy = rect.top + rect.height / 2;
+    joyZone.setPointerCapture(e.pointerId);
+    updateJoy(e.clientX, e.clientY);
+  });
+  joyZone.addEventListener('pointermove', e => {
+    if (!joy.active || e.pointerId !== joy.id) return;
+    updateJoy(e.clientX, e.clientY);
+  });
+  const endJoy = e => {
+    if (e.pointerId !== joy.id) return;
+    joy.active = false; joy.dx = 0; joy.dy = 0;
+    joyKnob.style.transform = 'translate(0,0)';
+  };
+  joyZone.addEventListener('pointerup', endJoy);
+  joyZone.addEventListener('pointercancel', endJoy);
+
+  function updateJoy(px, py) {
+    let dx = px - joy.cx, dy = py - joy.cy;
+    const d = Math.hypot(dx, dy);
+    if (d > MAX_JOY) { dx = (dx / d) * MAX_JOY; dy = (dy / d) * MAX_JOY; }
+    joy.dx = dx / MAX_JOY;
+    joy.dy = dy / MAX_JOY;
+    joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+  }
+
+  function getMoveInput() {
+    let x = joy.dx, z = joy.dy;
+    if (keys['w'] || keys['arrowup']) z -= 1;
+    if (keys['s'] || keys['arrowdown']) z += 1;
+    if (keys['a'] || keys['arrowleft']) x -= 1;
+    if (keys['d'] || keys['arrowright']) x += 1;
+    const len = Math.hypot(x, z);
+    if (len > 1) { x /= len; z /= len; }
+    // Convert screen-forward to world (camera sits at +Z looking at -Z)
+    return { x, y: z };
+  }
+
+  // Bind mobile buttons using pointerdown for zero-latency tap response
+  const bindBtn = (id, fn) => {
+    const el = document.getElementById(id);
+    el.addEventListener('pointerdown', e => {
+      e.preventDefault(); e.stopPropagation();
+      el.classList.add('pressed');
+      fn();
+    });
+    const rel = () => el.classList.remove('pressed');
+    el.addEventListener('pointerup', rel);
+    el.addEventListener('pointerleave', rel);
+    el.addEventListener('pointercancel', rel);
+  };
+  bindBtn('btn-slash', doSlash);
+  bindBtn('btn-dash', doDash);
+  bindBtn('btn-parry', doParry);
+  bindBtn('btn-switch', doSwitchForm);
+  bindBtn('btn-skill', doSkill);
+  bindBtn('btn-ult', doUlt);
+
+  // Title, Difficulty, Audio & Pause Buttons
+  document.getElementById('start-btn').addEventListener('click', startGame);
+  document.getElementById('btn-retry').addEventListener('click', startGame);
+  document.getElementById('btn-restart-pause').addEventListener('click', startGame);
+  document.getElementById('btn-resume').addEventListener('click', () => {
+    state.mode = 'playing';
+    document.getElementById('pause-screen').classList.add('hidden');
+    document.getElementById('pause-screen').classList.remove('flex');
+  });
+  document.getElementById('btn-pause').addEventListener('click', () => {
+    if (state.mode !== 'playing') return;
+    state.mode = 'paused';
+    document.getElementById('pause-screen').classList.remove('hidden');
+    document.getElementById('pause-screen').classList.add('flex');
+  });
+  const backTitle = () => {
+    state.mode = 'title';
+    SoundFX.stopBGM();
+    document.getElementById('hud').classList.add('hidden');
+    document.getElementById('hud').classList.remove('flex');
+    document.getElementById('pause-screen').classList.add('hidden');
+    document.getElementById('result-screen').classList.add('hidden');
+    document.getElementById('title-screen').classList.remove('hidden');
+  };
+  document.getElementById('btn-to-title').addEventListener('click', backTitle);
+  document.getElementById('btn-result-title').addEventListener('click', backTitle);
+
+  const toggleAudioUI = () => {
+    const on = SoundFX.toggle();
+    document.getElementById('icon-sound-on').classList.toggle('hidden', !on);
+    document.getElementById('icon-sound-off').classList.toggle('hidden', on);
+    document.getElementById('title-audio-label').textContent = on ? '音效：開' : '音效：關';
+    if (on && state.mode === 'playing') SoundFX.startBGM();
+  };
+  document.getElementById('btn-audio').addEventListener('click', toggleAudioUI);
+  document.getElementById('title-audio-btn').addEventListener('click', toggleAudioUI);
+
+  document.getElementById('diff-normal').addEventListener('click', () => {
+    state.difficulty = 'normal';
+    document.getElementById('diff-normal').className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-widest bg-amber-400 text-slate-950 transition';
+    document.getElementById('diff-hashira').className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-widest text-amber-100/80 hover:text-white transition';
+  });
+  document.getElementById('diff-hashira').addEventListener('click', () => {
+    state.difficulty = 'hashira';
+    document.getElementById('diff-hashira').className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-widest bg-red-600 text-white transition';
+    document.getElementById('diff-normal').className = 'px-4 py-1.5 rounded-full text-xs font-black tracking-widest text-amber-100/80 hover:text-white transition';
+  });
+
+  /* =========================================================================
+   * 13. HUD UPDATES
+   * ========================================================================= */
+  function updateFormUI() {
+    const isWater = state.hero.style === 'water';
+    const crest = document.getElementById('form-crest');
+    crest.textContent = isWater ? '水' : '炎';
+    crest.className = isWater
+      ? 'w-10 h-10 rounded-full flex items-center justify-center font-black text-base border-2 border-cyan-300 bg-sky-950/90 text-cyan-200 shadow-lg shrink-0'
+      : 'w-10 h-10 rounded-full flex items-center justify-center font-black text-base border-2 border-amber-300 bg-red-950/90 text-amber-200 shadow-lg shrink-0';
+    const lbl = document.getElementById('form-label');
+    lbl.textContent = isWater ? '水之呼吸' : '火之神神樂';
+    lbl.className = isWater ? 'font-bold tracking-widest text-cyan-200 drop-shadow' : 'font-bold tracking-widest text-amber-300 drop-shadow';
+    document.getElementById('breath-fill').className = isWater
+      ? 'absolute inset-y-0 left-0 bg-gradient-to-r from-sky-500 to-cyan-200'
+      : 'absolute inset-y-0 left-0 bg-gradient-to-r from-red-600 via-orange-400 to-yellow-200';
+    document.getElementById('btn-slash').className = `action-btn right-2 bottom-2 w-24 h-24 ${isWater ? 'btn-slash-water' : 'btn-slash-flame'}`;
+    document.getElementById('skill-kanji').textContent = isWater ? '渦' : '日';
+    document.getElementById('skill-kanji').style.color = isWater ? '#a5f3fc' : '#fde047';
+    document.getElementById('skill-label').textContent = isWater ? '水車' : '碧羅';
+  }
+
+  function updateWaveHUD() {
+    document.getElementById('wave-badge').textContent = `第 ${state.wave} / ${state.maxWaves} 波`;
+  }
+
+  function updateComboHUD() {
+    const wrap = document.getElementById('combo-wrap');
+    if (state.combo >= 2) {
+      wrap.classList.remove('hidden');
+      const num = document.getElementById('combo-num');
+      num.textContent = state.combo;
+      num.classList.remove('combo-pop');
+      void num.offsetWidth;
+      num.classList.add('combo-pop');
+      document.getElementById('combo-rank').textContent = state.combo >= 20 ? '柱級連段!' : state.combo >= 10 ? '全集中!' : '';
+    } else {
+      wrap.classList.add('hidden');
+    }
+  }
+
+  function updateHUD(dt) {
+    const h = state.hero;
+    h.hpTrail = damp(h.hpTrail, h.hp, 5, dt);
+    document.getElementById('hp-fill').style.width = `${clamp(h.hp / h.maxHp * 100, 0, 100)}%`;
+    document.getElementById('hp-trail').style.width = `${clamp(h.hpTrail / h.maxHp * 100, 0, 100)}%`;
+    document.getElementById('hp-text').textContent = `${Math.ceil(h.hp)} / ${h.maxHp}`;
+    document.getElementById('breath-fill').style.width = `${clamp(h.breath / h.maxBreath * 100, 0, 100)}%`;
+    document.getElementById('score-val').textContent = state.score.toLocaleString();
+
+    // Cooldown rings
+    const setCD = (id, cur, max) => {
+      const pct = clamp(cur / max, 0, 1) * 360;
+      document.getElementById(id).style.background = pct > 1 ? `conic-gradient(rgba(0,0,0,0.68) ${pct}deg, transparent ${pct}deg)` : 'none';
+    };
+    setCD('cd-dash', h.cdDash, 0.52);
+    setCD('cd-parry', h.cdParry, 0.72);
+    setCD('cd-skill', h.cdSkill, 3.2);
+    setCD('cd-ult', h.cdUlt, 6.0);
+
+    const ultBtn = document.getElementById('btn-ult');
+    if (h.breath >= 75 && h.cdUlt <= 0) ultBtn.classList.add('btn-ult-ready');
+    else ultBtn.classList.remove('btn-ult-ready');
+
+    // Boss bar
+    const boss = state.enemies.find(e => e.kind === 'boss' && e.hp > 0);
+    const bossHud = document.getElementById('boss-hud');
+    if (boss) {
+      bossHud.classList.remove('hidden');
+      boss.hpTrail = damp(boss.hpTrail, boss.hp, 4, dt);
+      document.getElementById('boss-hp-fill').style.width = `${clamp(boss.hp / boss.maxHp * 100, 0, 100)}%`;
+      document.getElementById('boss-hp-trail').style.width = `${clamp(boss.hpTrail / boss.maxHp * 100, 0, 100)}%`;
+      document.getElementById('boss-stagger-fill').style.width = `${clamp(boss.stagger / boss.maxStagger * 100, 0, 100)}%`;
+      document.getElementById('boss-phase').textContent = boss.phase2 ? '血鬼術・狂暴' : '';
+    } else {
+      bossHud.classList.add('hidden');
+    }
+  }
+
+  /* =========================================================================
+   * 14. UPDATE SIMULATION (Hero, AI, Projectiles, Particles, Camera)
+   * ========================================================================= */
+  function hitHero(amount, attacker) {
+    const h = state.hero;
+    if (h.state === 'parry') {
+      // PARRY SUCCESS!
+      state.parryCount++;
+      h.breath = clamp(h.breath + 30, 0, h.maxBreath);
+      state.score += 220;
+      SoundFX.parry();
+      state.hitstop = 0.085;
+      state.shake = 0.55;
+      screenFlash('rgba(255,230,130,0.42)');
+      spawnBanner('招架成功！', '#fde047');
+      spawnParticles(h.x + Math.sin(h.yaw)*0.8, 1.35, h.z + Math.cos(h.yaw)*0.8, 22, [1, 0.9, 0.45], 9.5, 0.16, 6, 0.42);
+      if (attacker) {
+        attacker.aiState = 'stagger';
+        attacker.aiTimer = 1.9;
+        attacker.flash = 0.3;
+        attacker.stagger = 0;
+        const dx = attacker.x - h.x, dz = attacker.z - h.z;
+        const d = Math.hypot(dx, dz) || 1;
+        attacker.vx = (dx / d) * 10; attacker.vz = (dz / d) * 10;
+      }
+      return;
+    }
+    if (h.invuln > 0) return;
+    h.hp = Math.max(0, h.hp - amount);
+    h.flash = 0.25;
+    h.invuln = 0.45;
+    h.state = 'hurt';
+    h.stateTimer = 0.22;
+    state.combo = 0;
+    updateComboHUD();
+    state.shake = 0.45;
+    SoundFX.hit(true, 'flame');
+    screenFlash('rgba(220,38,38,0.34)');
+    spawnPopup(h.x, 2.3, h.z, `-${amount}`, '#f87171', 22);
+    if (h.hp <= 0) finishGame(false);
+  }
+
+  function updateSim(rawDt, nowSec) {
+    // Ambient falling wisteria petals & embers run even on title screen!
+    for (const pt of petals) {
+      pt.x += pt.vx * rawDt + Math.sin(nowSec * 1.3 + pt.rot) * 0.28 * rawDt;
+      pt.y += (pt.kind === 'ember' ? -pt.vy * 0.7 : pt.vy) * rawDt;
+      pt.z += pt.vz * rawDt;
+      pt.rot += pt.vr * rawDt;
+      if (pt.kind === 'wisteria' && pt.y < 0.1) { pt.y = 12; pt.x = rand(-18, 18); pt.z = rand(-18, 12); }
+      if (pt.kind === 'ember' && pt.y > 12) { pt.y = 0.3; pt.x = rand(-16, 16); pt.z = rand(-16, 10); }
+    }
+
+    if (state.mode !== 'playing') return;
+
+    if (state.hitstop > 0) {
+      state.hitstop -= rawDt;
+      return;
+    }
+    let scale = 1.0;
+    if (state.slowMoTimer > 0) {
+      state.slowMoTimer -= rawDt;
+      scale = 0.42;
+    }
+    const dt = rawDt * scale;
+    state.elapsed += rawDt;
+
+    const h = state.hero;
+    h.cdDash = Math.max(0, h.cdDash - rawDt);
+    h.cdParry = Math.max(0, h.cdParry - rawDt);
+    h.cdSkill = Math.max(0, h.cdSkill - rawDt);
+    h.cdUlt = Math.max(0, h.cdUlt - rawDt);
+    h.invuln = Math.max(0, h.invuln - rawDt);
+    h.flash = Math.max(0, h.flash - rawDt * 1.4);
+    h.comboReset = Math.max(0, h.comboReset - rawDt);
+    h.breath = clamp(h.breath + rawDt * 2.2, 0, h.maxBreath);
+
+    if (state.comboTimer > 0) {
+      state.comboTimer -= rawDt;
+      if (state.comboTimer <= 0) { state.combo = 0; updateComboHUD(); }
+    }
+
+    if (h.stateTimer > 0) {
+      h.stateTimer -= rawDt;
+      if (h.stateTimer <= 0) {
+        const queued = h.attackQueued;
+        h.state = 'idle';
+        h.attackQueued = false;
+        if (queued) doSlash();
+      }
+    }
+
+    // Movement
+    const inp = getMoveInput();
+    if (h.state === 'idle') {
+      const moveSpd = 8.4;
+      h.vx = damp(h.vx, inp.x * moveSpd, 14, rawDt);
+      h.vz = damp(h.vz, inp.y * moveSpd, 14, rawDt);
+      if (Math.hypot(inp.x, inp.y) > 0.14) {
+        const targetYaw = Math.atan2(inp.x, inp.y);
+        h.yaw += angleDiff(h.yaw, targetYaw) * Math.min(1, rawDt * 14);
+      }
+    } else {
+      h.vx = damp(h.vx, 0, h.state === 'dash' ? 3.5 : 8.5, rawDt);
+      h.vz = damp(h.vz, 0, h.state === 'dash' ? 3.5 : 8.5, rawDt);
+    }
+
+    h.x += h.vx * rawDt;
+    h.z += h.vz * rawDt;
+    const hr = Math.hypot(h.x, h.z);
+    if (hr > ARENA_R - 0.8) {
+      h.x = (h.x / hr) * (ARENA_R - 0.8);
+      h.z = (h.z / hr) * (ARENA_R - 0.8);
+    }
+
+    // Auto lock-on target selection
+    state.lockTarget = findNearestEnemy(18);
+
+    // Update enemies AI
+    for (let i = state.enemies.length - 1; i >= 0; i--) {
+      const e = state.enemies[i];
+      if (e.hp <= 0) { state.enemies.splice(i, 1); continue; }
+      e.flash = Math.max(0, e.flash - dt * 1.6);
+
+      // Flame burn DoT!
+      if (e.burnTimer > 0) {
+        e.burnTimer -= dt;
+        e.burnTick += dt;
+        if (e.burnTick >= 0.65) {
+          e.burnTick = 0;
+          e.hp = Math.max(0, e.hp - 7);
+          spawnPopup(e.x, 2.1, e.z, '炎 7', '#fb923c', 14);
+          spawnParticles(e.x, 1.3, e.z, 3, [1,0.5,0.1], 2.5, 0.14, -2, 0.35);
+          if (e.hp <= 0) { state.score += 180; state.enemies.splice(i, 1); continue; }
+        }
+      }
+
+      // Boss Phase 2 transformation
+      if (e.kind === 'boss' && !e.phase2 && e.hp < e.maxHp * 0.52) {
+        e.phase2 = true;
+        e.speed *= 1.24;
+        e.windupDur *= 0.82;
+        spawnBanner('赤鬼大將・血鬼術覺醒！', '#ff4d4d');
+        SoundFX.ult('flame');
+        spawnParticles(e.x, 1.8, e.z, 32, [1, 0.2, 0.18], 10, 0.28, 1.5, 0.72);
+      }
+
+      const dx = h.x - e.x, dz = h.z - e.z;
+      const dist = Math.hypot(dx, dz) || 0.01;
+      const targetYaw = Math.atan2(dx, dz);
+
+      if (e.aiState === 'stagger') {
+        e.aiTimer -= dt;
+        e.vx = damp(e.vx, 0, 8, dt); e.vz = damp(e.vz, 0, 8, dt);
+        if (e.aiTimer <= 0) e.aiState = 'chase';
+      } else if (e.aiState === 'chase') {
+        e.yaw += angleDiff(e.yaw, targetYaw) * Math.min(1, dt * 7);
+        e.vx = damp(e.vx, (dx / dist) * e.speed, 6, dt);
+        e.vz = damp(e.vz, (dz / dist) * e.speed, 6, dt);
+        e.aiTimer -= dt;
+        if (dist <= e.attackRange && e.aiTimer <= 0) {
+          e.aiState = 'windup';
+          e.aiTimer = e.windupDur;
+          e.didStrike = false;
+        } else if (e.kind === 'boss' && e.phase2 && dist > 6.5 && e.aiTimer <= 0) {
+          // Blood Demon Art ranged crescent orb wave!
+          e.aiTimer = 2.6;
+          for (let j = -1; j <= 1; j++) {
+            const ang = targetYaw + j * 0.28;
+            projectiles.push({
+              x: e.x, y: 1.35, z: e.z,
+              vx: Math.sin(ang) * 9.5, vz: Math.cos(ang) * 9.5,
+              life: 0, maxLife: 2.2, dmg: 16
+            });
+          }
+          SoundFX.slash('flame', 2);
+        }
+      } else if (e.aiState === 'windup') {
+        e.yaw += angleDiff(e.yaw, targetYaw) * Math.min(1, dt * 5);
+        e.vx = damp(e.vx, 0, 10, dt); e.vz = damp(e.vz, 0, 10, dt);
+        e.aiTimer -= dt;
+        if (e.aiTimer <= 0) {
+          e.aiState = 'strike';
+          e.aiTimer = 0.26;
+          e.vx = Math.sin(e.yaw) * (e.kind === 'twin' ? 12.5 : 8.5);
+          e.vz = Math.cos(e.yaw) * (e.kind === 'twin' ? 12.5 : 8.5);
+          SoundFX.slash('flame', 1);
+          spawnSlash(e.x, 1.35, e.z, e.yaw, 'flame', { scale: e.kind === 'boss' ? 1.55 : 0.92, dur: 0.24 });
+        }
+      } else if (e.aiState === 'strike') {
+        e.vx = damp(e.vx, 0, 6, dt); e.vz = damp(e.vz, 0, 6, dt);
+        if (!e.didStrike && dist < e.attackRange + 0.55) {
+          e.didStrike = true;
+          hitHero(e.damage, e);
+        }
+        e.aiTimer -= dt;
+        if (e.aiTimer <= 0) {
+          e.aiState = 'recover';
+          e.aiTimer = e.kind === 'boss' ? 0.85 : 1.05;
+        }
+      } else if (e.aiState === 'recover') {
+        e.vx = damp(e.vx, 0, 8, dt); e.vz = damp(e.vz, 0, 8, dt);
+        e.aiTimer -= dt;
+        if (e.aiTimer <= 0) { e.aiState = 'chase'; e.aiTimer = 0.25; }
+      }
+
+      // Soft separation between demons
+      for (let j = 0; j < state.enemies.length; j++) {
+        if (i === j) continue;
+        const o = state.enemies[j];
+        const sx = e.x - o.x, sz = e.z - o.z;
+        const sd = Math.hypot(sx, sz) || 0.01;
+        const minD = e.radius + o.radius;
+        if (sd < minD) {
+          e.vx += (sx / sd) * (minD - sd) * 6 * dt;
+          e.vz += (sz / sd) * (minD - sd) * 6 * dt;
+        }
+      }
+
+      e.x += e.vx * dt;
+      e.z += e.vz * dt;
+      const er = Math.hypot(e.x, e.z);
+      if (er > ARENA_R - 1.0) {
+        e.x = (e.x / er) * (ARENA_R - 1.0);
+        e.z = (e.z / er) * (ARENA_R - 1.0);
+      }
+    }
+
+    // Wave progression
+    if (state.enemies.length === 0) {
+      if (state.wave < state.maxWaves) {
+        state.waveClearTimer += rawDt;
+        if (state.waveClearTimer > 1.35) {
+          state.waveClearTimer = 0;
+          h.hp = Math.min(h.maxHp, h.hp + 25);
+          spawnPopup(h.x, 2.5, h.z, '+25 體力回復', '#4ade80', 18);
+          spawnWave(state.wave + 1);
+        }
+      } else {
+        finishGame(true);
+      }
+    }
+
+    // Projectiles (Boss Blood Demon Art!)
+    for (let i = projectiles.length - 1; i >= 0; i--) {
+      const pr = projectiles[i];
+      pr.life += dt;
+      pr.x += pr.vx * dt; pr.z += pr.vz * dt;
+      if (Math.hypot(pr.x - h.x, pr.z - h.z) < 1.35) {
+        hitHero(pr.dmg, null);
+        projectiles.splice(i, 1); continue;
+      }
+      if (pr.life >= pr.maxLife) projectiles.splice(i, 1);
+    }
+
+    // Slashes, particles, ghosts, popups
+    for (let i = slashes.length - 1; i >= 0; i--) {
+      slashes[i].life += rawDt;
+      slashes[i].yaw += slashes[i].spin * slashes[i].dir * rawDt;
+      if (slashes[i].life >= slashes[i].maxLife) slashes.splice(i, 1);
+    }
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.life += rawDt;
+      p.vy -= p.grav * rawDt;
+      p.x += p.vx * rawDt; p.y += p.vy * rawDt; p.z += p.vz * rawDt;
+      if (p.y < 0.05) { p.y = 0.05; p.vy *= -0.3; }
+      if (p.life >= p.maxLife) particles.splice(i, 1);
+    }
+    for (let i = ghosts.length - 1; i >= 0; i--) {
+      ghosts[i].life += rawDt;
+      if (ghosts[i].life >= ghosts[i].maxLife) ghosts.splice(i, 1);
+    }
+    for (let i = popups.length - 1; i >= 0; i--) {
+      popups[i].life += rawDt;
+      popups[i].y += rawDt * 1.45;
+      if (popups[i].life >= popups[i].maxLife) popups.splice(i, 1);
+    }
+
+    state.shake = Math.max(0, state.shake - rawDt * 2.4);
+    state.fovKick = damp(state.fovKick, 0, 7, rawDt);
+    updateHUD(rawDt);
+  }
+
+  /* =========================================================================
+   * 15. MAIN RENDER LOOP (WebGL 3D Scene + 2D Projected HUD FX Overlay)
+   * ========================================================================= */
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth, h = window.innerHeight;
+    canvas.width = Math.floor(w * dpr);
+    canvas.height = Math.floor(h * dpr);
+    fxCanvas.width = Math.floor(w * dpr);
+    fxCanvas.height = Math.floor(h * dpr);
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  const titleHero = createHero();
+  let lastT = performance.now();
+
+  function frame(now) {
+    const rawDt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    const t = now * 0.001;
+
+    updateSim(rawDt, t);
+
+    const w = window.innerWidth, h = window.innerHeight;
+    const aspect = w / Math.max(h, 1);
+
+    // Camera setup (Title hero orbit vs dynamic Action 3rd-person camera)
+    const activeHero = state.mode === 'title' ? titleHero : (state.hero || titleHero);
+    let targetX = 0, targetY = 1.65, targetZ = 0;
+    if (state.mode === 'title') {
+      activeHero.x = 0; activeHero.z = 2.6; activeHero.yaw = 0.28 + Math.sin(t * 0.35) * 0.18;
+      eyePos[0] = Math.sin(t * 0.22) * 3.8 + 1.1;
+      eyePos[1] = 2.15 + Math.sin(t * 0.5) * 0.16;
+      eyePos[2] = 8.4;
+      targetX = 0; targetY = 1.85; targetZ = -1.6;
+    } else {
+      const shX = (Math.random() * 2 - 1) * state.shake * 0.48;
+      const shY = (Math.random() * 2 - 1) * state.shake * 0.36;
+      const camBack = w < 640 ? 11.4 : 10.6;
+      const camHigh = w < 640 ? 6.6 : 5.8;
+      const desiredX = activeHero.x * 0.85;
+      const desiredZ = activeHero.z + camBack;
+      eyePos[0] = damp(eyePos[0], desiredX, 6, rawDt) + shX;
+      eyePos[1] = damp(eyePos[1], camHigh, 6, rawDt) + shY;
+      eyePos[2] = damp(eyePos[2], desiredZ, 6, rawDt);
+      targetX = activeHero.x * 0.9;
+      targetY = 1.45;
+      targetZ = activeHero.z - 1.4;
+    }
+
+    const fov = (w < 640 ? 58 : 48) * DEG + state.fovKick;
+    M4.perspective(tmpProj, fov, aspect, 0.3, 120);
+    M4.lookAt(tmpView, eyePos, [targetX, targetY, targetZ], [0, 1, 0]);
+    M4.mul(tmpVP, tmpProj, tmpView);
+
+    gl.clearColor(fogColor[0], fogColor[1], fogColor[2], 1.0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.disable(gl.BLEND);
+    currentProg = null;
+
+    // 1. Environment
+    renderEnvironment(t);
+
+    // 2. Hero + Demons (opaque pass)
+    renderHero(activeHero, t, 1.0);
+    if (state.mode !== 'title') {
+      for (const e of state.enemies) renderDemon(e, t);
+    }
+
+    // 3. Projectiles (glowing Blood Demon Art orbs)
+    for (const pr of projectiles) {
+      const m = M4.composeTRS(M4.create(), pr.x, pr.y, pr.z, t * 5, t * 7, 0, 0.85, 0.85, 0.85);
+      drawMesh(MESH.sphere, m, { color: [1.0, 0.2, 0.25], emissive: [1.3, 0.15, 0.2], unlit: true });
+    }
+
+    // 4. Translucent / Additive VFX pass
+    gl.enable(gl.BLEND);
+    gl.depthMask(false);
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+    // Dash afterimage ghosts
+    for (const g of ghosts) {
+      const a = (1 - g.life / g.maxLife) * 0.45;
+      renderHero({ ...activeHero, x: g.x, z: g.z, yaw: g.yaw, style: g.style, state: 'dash' }, t, a);
+    }
+
+    // Drifting wisteria petals & night embers
+    for (const pt of petals) {
+      const pm = M4.composeTRS(M4.create(), pt.x, pt.y, pt.z, pt.rot, pt.rot * 0.7, 0, pt.size, pt.size * 0.65, 1);
+      if (pt.kind === 'wisteria') {
+        drawMesh(MESH.quad, pm, { color: [0.85, 0.72, 1.0], emissive: [0.22, 0.14, 0.35], unlit: true, alpha: 0.78, noCull: true });
+      } else {
+        drawMesh(MESH.quad, pm, { color: [1.0, 0.78, 0.32], emissive: [1.0, 0.55, 0.15], unlit: true, alpha: 0.7, noCull: true });
+      }
+    }
+
+    // Additive glowing 3D Slash Ribbons & Combat Particles!
+    gl.blendFunc(gl.SRC_ALPHA, gl.ONE);
+    for (const sl of slashes) {
+      const p = sl.life / sl.maxLife;
+      const a = Math.sin(p * Math.PI);
+      const sm = M4.composeTRS(M4.create(), sl.x, sl.y, sl.z, sl.rx, sl.yaw, sl.rz, sl.scale * (0.9 + p * 0.25), 1, sl.scale * (0.9 + p * 0.25));
+      drawMesh(sl.full ? MESH.slashFull : MESH.slashWide, sm, {
+        tex: sl.style === 'water' ? texWaterSlash : texFlameSlash,
+        uvScroll: [p * 1.4, 0],
+        color: [1, 1, 1],
+        emissive: sl.style === 'water' ? [0.22, 0.65, 1.0] : [1.0, 0.42, 0.08],
+        unlit: true,
+        alpha: a * 0.98,
+        noCull: true
+      });
+    }
+
+    for (const pt of particles) {
+      const p = pt.life / pt.maxLife;
+      const pm = M4.composeTRS(M4.create(), pt.x, pt.y, pt.z, 0, t * 5, 0, pt.size * (1 - p * 0.6), pt.size * (1 - p * 0.6), pt.size * (1 - p * 0.6));
+      drawMesh(MESH.sphere, pm, { color: pt.color, emissive: pt.color, unlit: true, alpha: (1 - p) * 0.92 });
+    }
+
+    gl.depthMask(true);
+    gl.disable(gl.BLEND);
+
+    // 5. Crisp 2D projected overlay (Lock-on reticle, mini demon HP bars, floating damage numbers)
+    fxCtx.clearRect(0, 0, w, h);
+    if (state.mode === 'playing') {
+      // Lock-on diamond reticle
+      if (state.lockTarget && state.lockTarget.hp > 0) {
+        const lt = state.lockTarget;
+        const scr = M4.projectToScreen(tmpVP, lt.x, lt.kind === 'boss' ? 2.6 : 1.45, lt.z, w, h);
+        if (scr) {
+          fxCtx.save();
+          fxCtx.translate(scr.x, scr.y);
+          fxCtx.rotate(t * 2.2);
+          fxCtx.strokeStyle = 'rgba(255, 216, 74, 0.82)';
+          fxCtx.lineWidth = 2;
+          const r = lt.kind === 'boss' ? 22 : 15;
+          fxCtx.strokeRect(-r/2, -r/2, r, r);
+          fxCtx.restore();
+        }
+      }
+
+      // Enemy overhead micro HP bars (for non-boss minions)
+      for (const e of state.enemies) {
+        if (e.kind === 'boss' || e.hp >= e.maxHp) continue;
+        const scr = M4.projectToScreen(tmpVP, e.x, 2.7, e.z, w, h);
+        if (!scr) continue;
+        const bw = 44, bh = 5;
+        fxCtx.fillStyle = 'rgba(0,0,0,0.72)';
+        fxCtx.fillRect(scr.x - bw/2 - 1, scr.y - bh/2 - 1, bw + 2, bh + 2);
+        fxCtx.fillStyle = '#ef4444';
+        fxCtx.fillRect(scr.x - bw/2, scr.y - bh/2, bw * clamp(e.hp / e.maxHp, 0, 1), bh);
+      }
+
+      // Floating damage & status numbers
+      fxCtx.textAlign = 'center';
+      fxCtx.textBaseline = 'middle';
+      for (const pp of popups) {
+        const scr = M4.projectToScreen(tmpVP, pp.x, pp.y, pp.z, w, h);
+        if (!scr) continue;
+        const a = clamp(1 - pp.life / pp.maxLife, 0, 1);
+        fxCtx.save();
+        fxCtx.globalAlpha = a;
+        const popScale = pp.life < 0.1 ? lerp(1.5, 1.0, pp.life / 0.1) : 1.0;
+        fxCtx.font = `900 ${Math.round(pp.size * popScale)}px "PingFang HK", "Noto Sans TC", sans-serif`;
+        fxCtx.strokeStyle = 'rgba(0,0,0,0.88)';
+        fxCtx.lineWidth = 4;
+        fxCtx.strokeText(pp.text, scr.x, scr.y);
+        fxCtx.fillStyle = pp.color;
+        fxCtx.fillText(pp.text, scr.x, scr.y);
+        fxCtx.restore();
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  requestAnimationFrame(frame);
+})();
+</script>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
